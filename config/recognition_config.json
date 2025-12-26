@@ -1,0 +1,13 @@
+{
+    "detection_score_threshold": 0.7,
+    "distance_threshold": 12.3,
+    "confidence_threshold": 0.8,
+    "min_face_size": 30,
+    "max_face_size": 2000,
+    "require_multiple_encodings": false,
+    "use_average_encoding": true,
+    "top_k_matches": 3,
+    "use_confidence_weighting": true,
+    "nms_threshold": 0.4,
+    "max_faces_per_frame": 10
+}

@@ -1,0 +1,33 @@
+name: mobile_streamer
+description: "AI Surveillance Mobile Streamer - Stream camera to server"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  
+  # Camera
+  camera: ^0.11.0+2
+  
+  # WebSocket
+  web_socket_channel: ^3.0.1
+  
+  # Storage for saving server IP
+  shared_preferences: ^2.3.3
+  
+  # Permission handling
+  permission_handler: ^11.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

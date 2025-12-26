@@ -1,0 +1,1943 @@
+[
+  {
+    "id": "SES-DDCBF760",
+    "class_name": "10",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T11:36:35.427632",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 1,
+    "present_count": 0
+  },
+  {
+    "id": "SES-DD5C95F7",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T11:49:05.766068",
+    "ended_at": "2025-12-01T11:50:06.922672",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 1,
+    "present_count": 0
+  },
+  {
+    "id": "SES-6E004887",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T11:50:08.970926",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 2,
+    "present_count": 0
+  },
+  {
+    "id": "SES-846170C3",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T11:52:02.307812",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 2,
+    "present_count": 0
+  },
+  {
+    "id": "SES-3CE48966",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T11:53:53.806852",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 2,
+    "present_count": 0
+  },
+  {
+    "id": "SES-5961C369",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T11:54:16.095236",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 2,
+    "present_count": 0
+  },
+  {
+    "id": "SES-CC312A19",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T11:54:51.639760",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 2,
+    "present_count": 0
+  },
+  {
+    "id": "SES-44EDB0DB",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T11:55:36.709504",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 2,
+    "present_count": 0
+  },
+  {
+    "id": "SES-32B1D2DA",
+    "class_name": "3",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T11:56:56.359898",
+    "ended_at": "2025-12-01T11:57:08.887531",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 2,
+    "present_count": 0
+  },
+  {
+    "id": "SES-EAB54EC0",
+    "class_name": "5",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T11:57:09.748281",
+    "ended_at": "2025-12-01T11:57:20.146859",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 2,
+    "present_count": 0
+  },
+  {
+    "id": "SES-970422A1",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T12:00:56.716935",
+    "ended_at": "2025-12-01T12:01:24.328050",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 2,
+    "present_count": 0
+  },
+  {
+    "id": "SES-C805FFB6",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T12:01:29.220630",
+    "ended_at": "2025-12-01T12:01:45.599786",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": true,
+        "detected_at": "2025-12-01T12:01:30.005140",
+        "confidence": 0.6522248387336731
+      }
+    },
+    "total_students": 2,
+    "present_count": 1
+  },
+  {
+    "id": "SES-F86C3B36",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T12:01:51.109596",
+    "ended_at": "2025-12-01T12:04:12.914269",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 2,
+    "present_count": 0
+  },
+  {
+    "id": "SES-842C57C2",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T12:07:55.534943",
+    "ended_at": "2025-12-01T12:08:20.704766",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": true,
+        "detected_at": "2025-12-01T12:07:56.226245",
+        "confidence": 0.6786320209503174
+      }
+    },
+    "total_students": 2,
+    "present_count": 1
+  },
+  {
+    "id": "SES-F3BE9B91",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T12:08:22.470779",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "U2210222": {
+        "present": true,
+        "detected_at": "2025-12-01T12:08:23.252168",
+        "confidence": 0.6591624617576599
+      },
+      "U2210230": {
+        "present": true,
+        "detected_at": "2025-12-01T12:08:23.252093",
+        "confidence": 0.6906900405883789
+      }
+    },
+    "total_students": 2,
+    "present_count": 2
+  },
+  {
+    "id": "SES-4D62F32B",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T12:12:41.716237",
+    "ended_at": "2025-12-01T12:15:00.764826",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": true,
+        "detected_at": "2025-12-01T12:12:42.669438",
+        "confidence": 0.48201221227645874
+      },
+      "U2210230": {
+        "present": true,
+        "detected_at": "2025-12-01T12:12:42.428351",
+        "confidence": 0.6637452244758606
+      }
+    },
+    "total_students": 2,
+    "present_count": 2
+  },
+  {
+    "id": "SES-9AA4D712",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T12:18:01.712107",
+    "ended_at": "2025-12-01T12:18:16.990805",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": true,
+        "detected_at": "2025-12-01T12:18:05.861495",
+        "confidence": 0.4231222867965698
+      },
+      "U2210230": {
+        "present": true,
+        "detected_at": "2025-12-01T12:18:02.427278",
+        "confidence": 0.6886200308799744
+      }
+    },
+    "total_students": 2,
+    "present_count": 2
+  },
+  {
+    "id": "SES-F0074AB5",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T12:21:08.315159",
+    "ended_at": "2025-12-01T12:22:57.743738",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 7,
+    "present_count": 0
+  },
+  {
+    "id": "SES-103DE4C1",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T12:22:59.294612",
+    "ended_at": "2025-12-01T12:23:13.505983",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 7,
+    "present_count": 0
+  },
+  {
+    "id": "SES-784E060B",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T12:23:18.112186",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 7,
+    "present_count": 0
+  },
+  {
+    "id": "SES-18358914",
+    "class_name": "`",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T12:24:57.523341",
+    "ended_at": "2025-12-01T12:25:49.063890",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 7,
+    "present_count": 0
+  },
+  {
+    "id": "SES-66A4BBD7",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T12:26:25.660616",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 7,
+    "present_count": 0
+  },
+  {
+    "id": "SES-5AFF8F4B",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T12:28:02.410227",
+    "ended_at": "2025-12-01T12:28:21.954146",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 7,
+    "present_count": 0
+  },
+  {
+    "id": "SES-E8F53DAB",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T12:28:24.137111",
+    "ended_at": "2025-12-01T12:29:00.440274",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": true,
+        "detected_at": "2025-12-01T12:28:27.944396",
+        "confidence": 0.5739990472793579
+      },
+      "U2210230": {
+        "present": true,
+        "detected_at": "2025-12-01T12:28:25.613454",
+        "confidence": 0.5014306902885437
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 7,
+    "present_count": 2
+  },
+  {
+    "id": "SES-B4279A55",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T12:57:58.677644",
+    "ended_at": "2025-12-01T12:59:06.042687",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": true,
+        "detected_at": "2025-12-01T12:58:03.994043",
+        "confidence": 0.4976421296596527
+      },
+      "U2210230": {
+        "present": true,
+        "detected_at": "2025-12-01T12:58:00.256760",
+        "confidence": 0.5670172572135925
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-9C01F682": {
+        "present": true,
+        "detected_at": "2025-12-01T12:58:00.256729",
+        "confidence": 0.5503442287445068
+      }
+    },
+    "total_students": 8,
+    "present_count": 3
+  },
+  {
+    "id": "SES-B97A2C84",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T12:59:06.691329",
+    "ended_at": "2025-12-01T12:59:40.731557",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-9C01F682": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 8,
+    "present_count": 0
+  },
+  {
+    "id": "SES-A621A49D",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T12:59:47.465088",
+    "ended_at": "2025-12-01T13:00:28.851764",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-9C01F682": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 8,
+    "present_count": 0
+  },
+  {
+    "id": "SES-3637C71F",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T13:04:30.320537",
+    "ended_at": "2025-12-01T13:04:43.167569",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-9C01F682": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 8,
+    "present_count": 0
+  },
+  {
+    "id": "SES-3EFB94A6",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T13:04:43.912557",
+    "ended_at": "2025-12-01T13:04:54.998901",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-9C01F682": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 8,
+    "present_count": 0
+  },
+  {
+    "id": "SES-883D6D1F",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T13:12:10.124657",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-9C01F682": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 8,
+    "present_count": 0
+  },
+  {
+    "id": "SES-AF812C0E",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T15:03:31.246048",
+    "ended_at": "2025-12-01T15:04:30.994462",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": true,
+        "detected_at": "2025-12-01T15:03:41.635912",
+        "confidence": 0.4296668767929077
+      },
+      "U2210230": {
+        "present": true,
+        "detected_at": "2025-12-01T15:03:32.934703",
+        "confidence": 0.43808168172836304
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-9C01F682": {
+        "present": true,
+        "detected_at": "2025-12-01T15:03:47.702052",
+        "confidence": 0.40910136699676514
+      }
+    },
+    "total_students": 8,
+    "present_count": 3
+  },
+  {
+    "id": "SES-2EC3D5E9",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T15:15:39.932488",
+    "ended_at": "2025-12-01T15:16:11.210440",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": true,
+        "detected_at": "2025-12-01T15:15:49.574278",
+        "confidence": 0.40538346767425537
+      },
+      "U2210230": {
+        "present": true,
+        "detected_at": "2025-12-01T15:15:41.541839",
+        "confidence": 0.47562113404273987
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-9C01F682": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 8,
+    "present_count": 2
+  },
+  {
+    "id": "SES-B39C3F1D",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T16:13:31.835645",
+    "ended_at": "2025-12-01T16:13:40.918716",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": true,
+        "detected_at": "2025-12-01T16:13:33.451360",
+        "confidence": 0.666205883026123
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-9C01F682": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 8,
+    "present_count": 1
+  },
+  {
+    "id": "SES-D89A7E60",
+    "class_name": "1",
+    "date": "2025-12-01",
+    "started_at": "2025-12-01T16:17:00.002884",
+    "ended_at": "2025-12-01T16:17:29.420133",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": true,
+        "detected_at": "2025-12-01T16:17:01.184113",
+        "confidence": 0.5988462567329407
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-9C01F682": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 8,
+    "present_count": 1
+  },
+  {
+    "id": "SES-C237DCB6",
+    "class_name": "1",
+    "date": "2025-12-02",
+    "started_at": "2025-12-02T11:20:18.123817",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-9C01F682": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 8,
+    "present_count": 0
+  },
+  {
+    "id": "SES-A3637EB9",
+    "class_name": "1",
+    "date": "2025-12-02",
+    "started_at": "2025-12-02T11:38:31.416059",
+    "ended_at": "2025-12-02T11:38:42.346227",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": true,
+        "detected_at": "2025-12-02T11:38:33.147251",
+        "confidence": 0.5488018989562988
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-9C01F682": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-DB66B229": {
+        "present": true,
+        "detected_at": "2025-12-02T11:38:33.847307",
+        "confidence": 0.5249042510986328
+      }
+    },
+    "total_students": 9,
+    "present_count": 2
+  },
+  {
+    "id": "SES-5E2B0463",
+    "class_name": "1",
+    "date": "2025-12-02",
+    "started_at": "2025-12-02T12:28:26.898423",
+    "ended_at": "2025-12-02T12:29:04.989479",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": true,
+        "detected_at": "2025-12-02T12:28:28.515406",
+        "confidence": 0.653127908706665
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-9C01F682": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-DB66B229": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 9,
+    "present_count": 1
+  },
+  {
+    "id": "SES-95F1D1F5",
+    "class_name": "1",
+    "date": "2025-12-02",
+    "started_at": "2025-12-02T14:13:34.294821",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-9C01F682": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-DB66B229": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 9,
+    "present_count": 0
+  },
+  {
+    "id": "SES-D5CDEA87",
+    "class_name": "1",
+    "date": "2025-12-03",
+    "started_at": "2025-12-03T20:41:58.305447",
+    "ended_at": "2025-12-03T20:43:06.522038",
+    "status": "completed",
+    "attendance": {
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210230": {
+        "present": true,
+        "detected_at": "2025-12-03T20:41:59.995192",
+        "confidence": 0.6312492489814758
+      },
+      "STU-2E415113": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-1F65ED53": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FD9ED01D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C68C8470": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-E6B9EB37": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-9C01F682": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-DB66B229": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 9,
+    "present_count": 1
+  },
+  {
+    "id": "SES-3A6EE5DC",
+    "class_name": "1",
+    "date": "2025-12-03",
+    "started_at": "2025-12-03T20:49:44.528827",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "STU-31BB8941": {
+        "present": true,
+        "detected_at": "2025-12-03T20:49:44.957469",
+        "confidence": 0.6317363381385803
+      }
+    },
+    "total_students": 1,
+    "present_count": 1
+  },
+  {
+    "id": "SES-6D3CF3C7",
+    "class_name": "1",
+    "date": "2025-12-03",
+    "started_at": "2025-12-03T20:49:54.986518",
+    "ended_at": "2025-12-03T20:54:13.402696",
+    "status": "completed",
+    "attendance": {
+      "STU-31BB8941": {
+        "present": true,
+        "detected_at": "2025-12-03T20:49:55.383233",
+        "confidence": 0.6447992324829102
+      }
+    },
+    "total_students": 1,
+    "present_count": 1
+  },
+  {
+    "id": "SES-2F92C835",
+    "class_name": "class 10",
+    "date": "2025-12-03",
+    "started_at": "2025-12-03T21:05:28.134087",
+    "ended_at": "2025-12-03T21:07:09.439583",
+    "status": "completed",
+    "attendance": {
+      "STU-31BB8941": {
+        "present": true,
+        "detected_at": "2025-12-03T21:05:29.445439",
+        "confidence": 0.533606231212616
+      },
+      "STU-A6B2B422": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-96C573D9": {
+        "present": true,
+        "detected_at": "2025-12-03T21:05:37.971418",
+        "confidence": 0.40523210167884827
+      },
+      "STU-C9A14B2F": {
+        "present": true,
+        "detected_at": "2025-12-03T21:05:50.189966",
+        "confidence": 0.40958309173583984
+      },
+      "STU-64333755": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-74FE5A70": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-86178DD8": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 7,
+    "present_count": 3
+  },
+  {
+    "id": "SES-8043E288",
+    "class_name": "10",
+    "date": "2025-12-03",
+    "started_at": "2025-12-03T21:14:55.402123",
+    "ended_at": "2025-12-03T21:15:26.097239",
+    "status": "completed",
+    "attendance": {
+      "STU-C9D36B1D": {
+        "present": true,
+        "detected_at": "2025-12-03T21:14:56.178627",
+        "confidence": 0.6750439405441284
+      },
+      "STU-E26880E2": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-FA2DB3AA": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 3,
+    "present_count": 1
+  },
+  {
+    "id": "SES-CD6227AE",
+    "class_name": "1",
+    "date": "2025-12-03",
+    "started_at": "2025-12-03T21:27:16.432223",
+    "ended_at": "2025-12-03T21:28:01.207465",
+    "status": "completed",
+    "attendance": {
+      "STU-D0683E0D": {
+        "present": true,
+        "detected_at": "2025-12-03T21:27:17.388566",
+        "confidence": 0.6100757718086243
+      },
+      "STU-54310F25": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-10EEF281": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-AE414100": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 4,
+    "present_count": 1
+  },
+  {
+    "id": "SES-82E1E626",
+    "class_name": "1",
+    "date": "2025-12-03",
+    "started_at": "2025-12-03T21:29:44.441713",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "STU-D0683E0D": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-54310F25": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-10EEF281": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-AE414100": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 4,
+    "present_count": 0
+  },
+  {
+    "id": "SES-0678B9F9",
+    "class_name": "11",
+    "date": "2025-12-04",
+    "started_at": "2025-12-04T11:45:04.813939",
+    "ended_at": "2025-12-04T11:45:20.520754",
+    "status": "completed",
+    "attendance": {
+      "STU-A7563A11": {
+        "present": true,
+        "detected_at": "2025-12-04T11:45:06.139793",
+        "confidence": 0.6576417088508606
+      },
+      "STU-7B1E9FFC": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-7179B9D3": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-7EEF14A8": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-8372AB2F": {
+        "present": true,
+        "detected_at": "2025-12-04T11:45:06.139755",
+        "confidence": 0.6367589235305786
+      }
+    },
+    "total_students": 5,
+    "present_count": 2
+  },
+  {
+    "id": "SES-B7B755EE",
+    "class_name": "11",
+    "date": "2025-12-04",
+    "started_at": "2025-12-04T11:46:58.558957",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "STU-A7563A11": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-7B1E9FFC": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-7179B9D3": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-7EEF14A8": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-8372AB2F": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 5,
+    "present_count": 0
+  },
+  {
+    "id": "SES-4D74E993",
+    "class_name": "1",
+    "date": "2025-12-04",
+    "started_at": "2025-12-04T13:10:21.953441",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "STU-A7563A11": {
+        "present": true,
+        "detected_at": "2025-12-04T13:12:38.872783",
+        "confidence": 0.6631578803062439
+      },
+      "STU-7B1E9FFC": {
+        "present": true,
+        "detected_at": "2025-12-04T13:10:23.160036",
+        "confidence": 0.7542869448661804
+      },
+      "STU-7179B9D3": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-7EEF14A8": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-8372AB2F": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 5,
+    "present_count": 2
+  },
+  {
+    "id": "SES-55BCE4B7",
+    "class_name": "1",
+    "date": "2025-12-04",
+    "started_at": "2025-12-04T13:15:07.999117",
+    "ended_at": "2025-12-04T13:15:36.006029",
+    "status": "completed",
+    "attendance": {
+      "STU-A7563A11": {
+        "present": true,
+        "detected_at": "2025-12-04T13:15:24.112667",
+        "confidence": 0.5651425123214722
+      },
+      "STU-7B1E9FFC": {
+        "present": true,
+        "detected_at": "2025-12-04T13:15:15.680123",
+        "confidence": 0.6967832446098328
+      },
+      "STU-7179B9D3": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-7EEF14A8": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-8372AB2F": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-0616F17B": {
+        "present": true,
+        "detected_at": "2025-12-04T13:15:09.209729",
+        "confidence": 0.7822142839431763
+      }
+    },
+    "total_students": 6,
+    "present_count": 3
+  },
+  {
+    "id": "SES-26752637",
+    "class_name": "1",
+    "date": "2025-12-04",
+    "started_at": "2025-12-04T13:16:45.483191",
+    "ended_at": "2025-12-04T13:17:04.827033",
+    "status": "completed",
+    "attendance": {
+      "STU-A7563A11": {
+        "present": true,
+        "detected_at": "2025-12-04T13:16:46.836711",
+        "confidence": 0.5135157704353333
+      },
+      "STU-7B1E9FFC": {
+        "present": true,
+        "detected_at": "2025-12-04T13:16:57.091088",
+        "confidence": 0.5207534432411194
+      },
+      "STU-7179B9D3": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-7EEF14A8": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-8372AB2F": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-0616F17B": {
+        "present": true,
+        "detected_at": "2025-12-04T13:16:55.941045",
+        "confidence": 0.568767786026001
+      },
+      "STU-ADE25CDE": {
+        "present": true,
+        "detected_at": "2025-12-04T13:16:46.836740",
+        "confidence": 0.5618725419044495
+      }
+    },
+    "total_students": 7,
+    "present_count": 4
+  },
+  {
+    "id": "SES-62AE1EBB",
+    "class_name": "1",
+    "date": "2025-12-04",
+    "started_at": "2025-12-04T14:25:31.933777",
+    "ended_at": "2025-12-04T14:26:06.016898",
+    "status": "completed",
+    "attendance": {
+      "STU-A7563A11": {
+        "present": true,
+        "detected_at": "2025-12-04T14:25:33.352075",
+        "confidence": 0.7431045174598694
+      },
+      "STU-7B1E9FFC": {
+        "present": true,
+        "detected_at": "2025-12-04T14:25:43.637792",
+        "confidence": 0.43356138467788696
+      },
+      "STU-7179B9D3": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-7EEF14A8": {
+        "present": true,
+        "detected_at": "2025-12-04T14:25:41.145370",
+        "confidence": 0.41417384147644043
+      },
+      "STU-8372AB2F": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-0616F17B": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-ADE25CDE": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 7,
+    "present_count": 3
+  },
+  {
+    "id": "SES-5D321D91",
+    "class_name": "1",
+    "date": "2025-12-04",
+    "started_at": "2025-12-04T14:26:23.165863",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "STU-A7563A11": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-7B1E9FFC": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-7179B9D3": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-7EEF14A8": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-8372AB2F": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-0616F17B": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-ADE25CDE": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 7,
+    "present_count": 0
+  },
+  {
+    "id": "SES-4448807D",
+    "class_name": "1",
+    "date": "2025-12-04",
+    "started_at": "2025-12-04T15:21:45.526848",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "STU-A7563A11": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-7B1E9FFC": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-7179B9D3": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-7EEF14A8": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-8372AB2F": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-0616F17B": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-ADE25CDE": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 7,
+    "present_count": 0
+  },
+  {
+    "id": "SES-185E5AD7",
+    "class_name": "10",
+    "date": "2025-12-04",
+    "started_at": "2025-12-04T16:08:21.909081",
+    "ended_at": "2025-12-04T16:09:34.976787",
+    "status": "completed",
+    "attendance": {
+      "STU-89EBCF41": {
+        "present": true,
+        "detected_at": "2025-12-04T16:08:23.255420",
+        "confidence": 0.5761411190032959
+      },
+      "STU-5EDB6C9B": {
+        "present": true,
+        "detected_at": "2025-12-04T16:08:22.983657",
+        "confidence": 0.5482425093650818
+      },
+      "STU-C4EC59E7": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-CE153735": {
+        "present": true,
+        "detected_at": "2025-12-04T16:08:33.260870",
+        "confidence": 0.49640020728111267
+      },
+      "STU-885B3592": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-81A7ABA0": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-EFD56942": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-5315D59F": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 8,
+    "present_count": 3
+  },
+  {
+    "id": "SES-EDE9968B",
+    "class_name": "10",
+    "date": "2025-12-04",
+    "started_at": "2025-12-04T16:09:37.215107",
+    "ended_at": null,
+    "status": "active",
+    "attendance": {
+      "STU-89EBCF41": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-5EDB6C9B": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-C4EC59E7": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-CE153735": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-885B3592": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-81A7ABA0": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-EFD56942": {
+        "present": false,
+        "detected_at": null
+      },
+      "STU-5315D59F": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 8,
+    "present_count": 0
+  },
+  {
+    "id": "SES-37F1D3A5",
+    "class_name": "DLSV (1 section) - A",
+    "date": "2025-12-09",
+    "started_at": "2025-12-09T13:45:04.720448",
+    "ended_at": "2025-12-09T13:46:24.999279",
+    "status": "completed",
+    "attendance": {
+      "U2210230": {
+        "present": true,
+        "detected_at": "2025-12-09T13:45:22.999266",
+        "confidence": 0.4952155649662018
+      },
+      "U2210231": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210232": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210233": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210234": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210235": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210236": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210237": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210238": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210239": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210240": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210241": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210242": {
+        "present": false,
+        "detected_at": null
+      },
+      "Shahriyor": {
+        "present": false,
+        "detected_at": null
+      },
+      "U2210222": {
+        "present": false,
+        "detected_at": null
+      }
+    },
+    "total_students": 15,
+    "present_count": 1
+  }
+]

@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Surveillance System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-glow: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary-glow: #8b5cf6;
+            --accent-glow: #10b981;
+            --accent-cyan: #06b6d4;
+            --bg-dark: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: rgba(30, 41, 59, 0.85);
+            --border-glow: rgba(37, 99, 235, 0.3);
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        body {
+            font-family: 'Rajdhani', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-primary);
+            position: relative;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(37, 99, 235, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(139, 92, 246, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-glow), transparent);
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 10px rgba(0, 243, 255, 0.5));
+            }
+
+            to {
+                filter: drop-shadow(0 0 20px rgba(0, 243, 255, 0.8));
+            }
+        }
+
+        .header p {
+            font-size: 1.3em;
+            color: var(--text-secondary);
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 14px 28px;
+            border: 2px solid var(--border-glow);
+            border-radius: 12px;
+            font-size: 1.1em;
+            cursor: pointer;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px) saturate(180%);
+            color: var(--text-secondary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .tab-btn:hover::before {
+            left: 100%;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(6, 182, 212, 0.2));
+            border-color: var(--primary-glow);
+            color: var(--primary-light);
+            box-shadow: var(--shadow-md), 0 0 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary-glow);
+            color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 25px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-glow), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .panel:hover::before {
+            opacity: 1;
+        }
+
+        .panel:hover {
+            border-color: rgba(37, 99, 235, 0.4);
+            box-shadow: var(--shadow-xl), 0 0 30px rgba(37, 99, 235, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .panel h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-light);
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            margin-bottom: 25px;
+            border: 2px solid var(--border-glow);
+            box-shadow:
+                0 0 30px rgba(0, 243, 255, 0.3),
+                inset 0 0 30px rgba(0, 243, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .search-grid-wrapper {
+            max-width: 900px;
+            width: 100%;
+            height: 620px;
+            margin: 0 auto 20px;
+            border: 2px solid var(--border-glow);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .search-grid-wrapper .video-stream {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+        }
+
+        .video-wrapper:hover {
+            box-shadow:
+                0 0 40px rgba(0, 243, 255, 0.5),
+                inset 0 0 40px rgba(0, 243, 255, 0.2);
+            border-color: var(--primary-glow);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .video-item {
+            position: relative;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            border: 2px solid rgba(148, 163, 184, 0.1);
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .video-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+            border-color: rgba(37, 99, 235, 0.4);
+        }
+
+        .video-item .video-stream {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .video-item-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            z-index: 10;
+        }
+
+        .video-stream {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-size: 1.05em;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-family: 'Rajdhani', sans-serif;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.2), rgba(255, 0, 255, 0.2));
+            color: var(--primary-glow);
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 243, 255, 0.5);
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .btn-secondary {
+            background: rgba(100, 116, 139, 0.2);
+            color: #cbd5e1;
+            border-color: #64748b;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(100, 116, 139, 0.3);
+            border-color: #94a3b8;
+            color: #e2e8f0;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(100, 116, 139, 0.4);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border-color: #ef4444;
+        }
+
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.3);
+            border-color: #f87171;
+            color: #fee2e2;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(239, 68, 68, 0.5);
+        }
+
+        .btn-success {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--accent-glow);
+            border-color: var(--accent-glow);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-success:hover {
+            background: rgba(0, 255, 136, 0.3);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 255, 136, 0.5);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+            border: 2px solid;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .status::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        .status.connected {
+            background: rgba(0, 255, 136, 0.15);
+            color: var(--accent-glow);
+            border-color: var(--accent-glow);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .status.disconnected {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border-color: #ef4444;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+        }
+
+        .status.loading {
+            background: rgba(37, 99, 235, 0.15);
+            color: var(--primary-light);
+            border-color: var(--primary-glow);
+            box-shadow: var(--shadow-md), 0 0 20px rgba(37, 99, 235, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .status.loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* Professional Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(37, 99, 235, 0.2);
+            border-top-color: var(--primary-light);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        .loading-overlay .spinner {
+            width: 40px;
+            height: 40px;
+            border-width: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--primary-glow);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border-glow);
+            border-radius: 12px;
+            font-size: 1.05em;
+            background: rgba(15, 23, 42, 0.6);
+            color: #e0e7ff;
+            font-family: 'Rajdhani', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-glow);
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .form-group input::placeholder {
+            color: #64748b;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--border-glow);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            background: rgba(15, 23, 42, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-upload::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 243, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+
+        .file-upload:hover {
+            background: rgba(15, 23, 42, 0.6);
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
+        }
+
+        .file-upload:hover::before {
+            top: 50%;
+            left: 50%;
+        }
+
+        .file-upload.dragover {
+            background: rgba(0, 243, 255, 0.1);
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 40px rgba(0, 243, 255, 0.5);
+        }
+
+        .file-upload p {
+            color: #a5b4fc;
+            font-size: 1.1em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .labels-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .label-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            padding: 18px 20px;
+            border-radius: 12px;
+            border: 2px solid var(--border-glow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .label-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--primary-glow);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+
+        .label-card:hover {
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+            transform: translateX(5px);
+        }
+
+        .label-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .label-card strong {
+            color: var(--primary-glow);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1em;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .search-results {
+            margin-top: 25px;
+        }
+
+        .search-result-item {
+            padding: 20px;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid var(--border-glow);
+            transition: all 0.3s ease;
+        }
+
+        .search-result-item:hover {
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.3);
+            transform: translateX(5px);
+        }
+
+        .search-result-item strong {
+            color: var(--primary-glow);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2em;
+        }
+
+        .search-result-item small {
+            color: #94a3b8;
+            display: block;
+            margin-top: 5px;
+            font-size: 0.9em;
+        }
+
+        .alert {
+            padding: 18px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px solid;
+            backdrop-filter: blur(10px);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .alert::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: currentColor;
+        }
+
+        .alert-success {
+            background: rgba(0, 255, 136, 0.15);
+            color: var(--accent-glow);
+            border-color: var(--accent-glow);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border-color: #ef4444;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+        }
+
+        .alert-info {
+            background: rgba(0, 243, 255, 0.15);
+            color: var(--primary-glow);
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .source-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid var(--border-glow);
+        }
+
+        select[multiple] {
+            min-height: 120px;
+            background: rgba(15, 23, 42, 0.6);
+            color: #e0e7ff;
+            border: 2px solid var(--border-glow);
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        select[multiple]:focus {
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        select[multiple] option {
+            background: var(--bg-dark);
+            color: #e0e7ff;
+            padding: 10px;
+        }
+
+        select[multiple] option:checked {
+            background: rgba(0, 243, 255, 0.3);
+            color: var(--primary-glow);
+        }
+
+        code {
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--primary-glow);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            border: 1px solid var(--border-glow);
+            font-size: 0.9em;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-glow);
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-glow);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+        }
+
+        /* Selection styling */
+        ::selection {
+            background: rgba(0, 243, 255, 0.3);
+            color: var(--primary-glow);
+        }
+
+        /* Mobile Devices Grid */
+        .mobile-devices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+            min-height: 200px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            border: 1px solid var(--border-glow);
+        }
+
+        .mobile-device-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-glow);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .mobile-device-card:hover {
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .mobile-device-card.streaming {
+            border-color: var(--accent-glow);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .mobile-device-card .device-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid var(--border-glow);
+        }
+
+        .mobile-device-card .device-id {
+            color: var(--primary-glow);
+            font-weight: 600;
+            font-size: 0.9em;
+            font-family: 'Orbitron', sans-serif;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 150px;
+        }
+
+        .mobile-device-card .device-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8em;
+        }
+
+        .mobile-device-card .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-glow);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+
+        .mobile-device-card .device-preview {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            position: relative;
+        }
+
+        .mobile-device-card .device-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .mobile-device-card .device-preview .no-stream {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 0.9em;
+        }
+
+        .mobile-device-card .device-preview .no-stream span {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .mobile-device-card .device-actions {
+            display: flex;
+            gap: 8px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .mobile-device-card .device-actions button {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid;
+            border-radius: 6px;
+            font-size: 0.85em;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+        }
+
+        .mobile-device-card .btn-stream {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--accent-glow);
+            border-color: var(--accent-glow);
+        }
+
+        .mobile-device-card .btn-stream:hover {
+            background: rgba(0, 255, 136, 0.4);
+        }
+
+        .mobile-device-card .btn-stop {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border-color: #ef4444;
+        }
+
+        .mobile-device-card .btn-stop:hover {
+            background: rgba(239, 68, 68, 0.4);
+        }
+
+        .mobile-device-card .btn-disconnect {
+            background: rgba(100, 116, 139, 0.2);
+            color: #94a3b8;
+            border-color: #64748b;
+        }
+
+        .mobile-device-card .btn-disconnect:hover {
+            background: rgba(100, 116, 139, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+                letter-spacing: 2px;
+            }
+
+            .header p {
+                font-size: 1em;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+
+            .video-wrapper {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="nav-bar"
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 10px 20px; background: rgba(15, 23, 42, 0.6); border-radius: 12px; border: 1px solid var(--border-glow);">
+            <a href="/"
+                style="color: #a5b4fc; text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 8px;">
+                ← Back to Home
+            </a>
+            <div style="display: flex; gap: 15px;">
+                <a href="/attendance-page" style="color: #10b981; text-decoration: none; font-weight: 500;">📋
+                    Attendance</a>
+                <a href="/presentation" style="color: #8b5cf6; text-decoration: none; font-weight: 500;">📊
+                    Presentation</a>
+            </div>
+        </div>
+
+        <div class="header">
+            <h1>🎥 AI Surveillance System</h1>
+            <p>Real-time Face Detection & Recognition with Search</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('stream')">📹 Video Stream</button>
+            <button class="tab-btn" onclick="switchTab('upload')">📤 Upload</button>
+            <button class="tab-btn" onclick="switchTab('search')">🔍 Search</button>
+            <button class="tab-btn" onclick="switchTab('labels')">👥 Labels</button>
+            <button class="tab-btn" onclick="switchTab('settings')">⚙️ Settings</button>
+            <a href="/attendance-page" class="tab-btn"
+                style="text-decoration: none; background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2)); border-color: #10b981;">📋
+                Class Attendance</a>
+        </div>
+
+        <!-- Video Stream Tab -->
+        <div id="stream-tab" class="tab-content active">
+            <div class="panel">
+                <h2>📹 Video Source Selection</h2>
+
+                <div class="form-group">
+                    <label>Source Type:</label>
+                    <select id="sourceType" onchange="handleSourceTypeChange()">
+                        <option value="local">📷 Local Camera</option>
+                        <option value="uploaded">📁 Uploaded Videos</option>
+                        <option value="network">🌐 Network Cameras</option>
+                        <option value="mobile">📱 Mobile Devices</option>
+                    </select>
+                </div>
+
+                <!-- Local Camera Selection -->
+                <div id="localCameraSection" class="source-section">
+                    <div class="form-group">
+                        <label>Select Local Camera:</label>
+                        <select id="localCameraSelect" multiple style="min-height: 100px;">
+                            <option value="0">Camera 0</option>
+                            <option value="1">Camera 1</option>
+                            <option value="2">Camera 2</option>
+                        </select>
+                        <small>Hold Ctrl/Cmd to select multiple cameras</small>
+                    </div>
+                    <button class="btn btn-primary" onclick="discoverLocalCameras()">🔍 Discover Cameras</button>
+                </div>
+
+                <!-- Uploaded Videos Selection -->
+                <div id="uploadedVideoSection" class="source-section" style="display: none;">
+                    <div class="form-group">
+                        <label>Select Uploaded Videos:</label>
+                        <select id="uploadedVideoSelect" multiple style="min-height: 150px;">
+                            <option value="">Loading videos...</option>
+                        </select>
+                        <small>Hold Ctrl/Cmd to select multiple videos</small>
+                    </div>
+                    <button class="btn btn-primary" onclick="loadUploadedVideos()">🔄 Refresh Videos</button>
+                </div>
+
+                <!-- Network Cameras Selection -->
+                <div id="networkCameraSection" class="source-section" style="display: none;">
+                    <div class="form-group">
+                        <label>Network Camera URL:</label>
+                        <input type="text" id="networkCameraUrl"
+                            placeholder="rtsp://ip:port/stream or http://ip:port/stream" />
+                    </div>
+                    <div class="form-group">
+                        <label>Or Discover Network Cameras:</label>
+                        <button class="btn btn-primary" onclick="discoverNetworkCameras()">🔍 Discover Network
+                            Cameras</button>
+                    </div>
+                    <div id="networkCamerasList"></div>
+                </div>
+
+                <!-- Mobile Devices Selection -->
+                <div id="mobileDeviceSection" class="source-section" style="display: none;">
+                    <div class="form-group">
+                        <label>Connected Mobile Devices: <span id="mobileDeviceCount"
+                                style="color: var(--accent-glow);">(0)</span></label>
+                        <div id="mobileDevicesGrid" class="mobile-devices-grid">
+                            <div style="text-align: center; color: #94a3b8; padding: 40px;">
+                                No mobile devices connected
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="loadMobileDevices()">🔄 Refresh Devices</button>
+                        <button class="btn btn-success" onclick="startAllMobileStreams()">▶ Start All Mobile
+                            Streams</button>
+                        <button class="btn btn-danger" onclick="stopAllMobileStreams()">⏹ Stop All Mobile
+                            Streams</button>
+                    </div>
+                    <div
+                        style="margin-top: 15px; padding: 15px; background: rgba(0, 243, 255, 0.1); border-radius: 8px; border: 1px solid var(--border-glow);">
+                        <strong style="color: var(--primary-glow);">📱 Mobile Streaming Instructions:</strong>
+                        <p style="margin-top: 10px; font-size: 0.9em; color: #94a3b8; line-height: 1.6;">
+                            1. Install the <strong>AI Streamer</strong> app on your phone<br>
+                            2. Or open <a href="/mobile" target="_blank"
+                                style="color: var(--primary-glow); text-decoration: none; font-weight: 600;">Mobile
+                                Stream Page</a> in browser<br>
+                            3. Enter this server's IP address: <code id="serverIpCode"
+                                style="background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 4px;"></code><br>
+                            4. Click "Start Streaming" on your phone<br>
+                            5. Your device will appear in the grid above automatically
+                        </p>
+                    </div>
+                </div>
+
+                <div class="controls" style="margin-top: 20px;">
+                    <button class="btn btn-success" onclick="startSelectedStreams()">▶ Start Selected Streams</button>
+                    <button class="btn btn-secondary" onclick="stopAllStreams()">⏸ Stop All Streams</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>📺 Active Video Streams</h2>
+                <div id="videoStreamsContainer" class="video-grid"
+                    style="width: 80%; height: 800px; float: center; margin: 0 auto; border: 1px solid #ccc; border-radius: 10px; padding: 10px;">
+                    <!-- Video streams will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Tab -->
+        <div id="upload-tab" class="tab-content">
+            <div class="panel">
+                <h2>📤 Upload Image for Face Recognition</h2>
+                <div id="uploadAlert"></div>
+
+                <form id="imageUploadForm" onsubmit="uploadImage(event)">
+                    <div class="form-group">
+                        <label for="imageLabel">Person Name/Label:</label>
+                        <input type="text" id="imageLabel" required placeholder="Enter person's name" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Image:</label>
+                        <div class="file-upload" onclick="document.getElementById('imageFile').click()">
+                            <input type="file" id="imageFile" accept="image/*" style="display: none;"
+                                onchange="handleImageSelect(event)" />
+                            <p>📷 Click to select or drag & drop image</p>
+                            <p id="imageFileName" style="margin-top: 10px; color: #667eea; font-weight: 600;"></p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success" style="width: 100%;">Upload & Encode Face</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>📹 Upload Video</h2>
+                <div id="videoUploadAlert"></div>
+
+                <form id="videoUploadForm" onsubmit="uploadVideo(event)">
+                    <div class="form-group">
+                        <label>Select Video:</label>
+                        <div class="file-upload" onclick="document.getElementById('videoFile').click()">
+                            <input type="file" id="videoFile" accept="video/*" style="display: none;"
+                                onchange="handleVideoSelect(event)" />
+                            <p>🎬 Click to select or drag & drop video</p>
+                            <p id="videoFileName" style="margin-top: 10px; color: #667eea; font-weight: 600;"></p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success" style="width: 100%;">Upload Video</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Search Tab -->
+        <div id="search-tab" class="tab-content">
+            <div class="panel">
+                <h2>🔍 Search for Person</h2>
+                <div id="searchAlert"></div>
+
+                <div class="form-group">
+                    <label for="searchInput">Enter Person Name:</label>
+                    <input type="text" id="searchInput" placeholder="Enter name to search..." />
+                </div>
+
+                <div class="controls">
+                    <button class="btn btn-primary" onclick="searchPerson()">🔍 Search</button>
+                    <button class="btn btn-secondary" onclick="startSearchStream()">📹 Stream Search Results</button>
+                </div>
+
+                <div id="searchResults" class="search-results"></div>
+            </div>
+
+            <div class="panel" id="searchStreamPanel" style="display: none;">
+                <h2>📹 Search Stream Results</h2>
+                <p id="searchInfo" style="color: var(--accent-cyan); margin-bottom: 1rem;">
+                    🔍 Searching across all cameras + mobile devices...
+                </p>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="margin-right: 1rem;">View Mode:</label>
+                    <button class="btn btn-secondary" id="viewModeGrid" onclick="setSearchViewMode('grid')"
+                        style="margin-right: 0.5rem;">
+                        📊 Grid View (All Sources)
+                    </button>
+                    <button class="btn btn-secondary" id="viewModeSequential" onclick="setSearchViewMode('sequential')">
+                        📹 Sequential (Found Only)
+                    </button>
+                </div>
+                <div class="video-wrapper search-grid-wrapper">
+                    <img id="searchVideoStream" class="video-stream" alt="Search Video Stream" />
+                </div>
+                <div class="controls">
+                    <button class="btn btn-secondary" onclick="stopSearchStream()">⏸ Stop Search Stream</button>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">
+                    💡 <strong>Grid View:</strong> Shows ALL sources - green border highlights where person is
+                    found.<br>
+                    💡 <strong>Sequential:</strong> Only shows cameras where person is detected.
+                </p>
+            </div>
+        </div>
+
+        <!-- Labels Tab -->
+        <div id="labels-tab" class="tab-content">
+            <div class="panel">
+                <h2>👥 Registered Faces</h2>
+                <button class="btn btn-primary" onclick="loadLabels()">🔄 Refresh List</button>
+                <div id="labelsList" class="labels-list"></div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings-tab" class="tab-content">
+            <div class="panel">
+                <h2>⚙️ Recognition Accuracy Settings</h2>
+                <div id="configAlert"></div>
+
+                <div class="form-group">
+                    <label>Accuracy Preset:</label>
+                    <select id="presetSelect" onchange="applyPreset()">
+                        <option value="">Select a preset...</option>
+                        <option value="high_precision">High Precision (Stricter, fewer false positives)</option>
+                        <option value="balanced">Balanced (Recommended)</option>
+                        <option value="high_recall">High Recall (More lenient, catches more matches)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="distanceThreshold">Distance Threshold: <span id="distanceValue">12.0</span></label>
+                    <input type="range" id="distanceThreshold" min="10" max="15" step="0.1" value="12.0"
+                        oninput="updateDistanceValue(this.value)" />
+                    <small style="color: #94a3b8;">Lower = stricter matching (fewer false positives, may miss
+                        matches)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confidenceThreshold">Confidence Threshold: <span id="confidenceValue">85%</span></label>
+                    <input type="range" id="confidenceThreshold" min="50" max="100" step="5" value="85"
+                        oninput="updateConfidenceValue(this.value)" />
+                    <small style="color: #94a3b8;">Higher = requires more confidence for recognition</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="detectionScore">Face Detection Score: <span id="detectionValue">0.6</span></label>
+                    <input type="range" id="detectionScore" min="0.3" max="0.9" step="0.05" value="0.6"
+                        oninput="updateDetectionValue(this.value)" />
+                    <small style="color: #94a3b8;">Higher = only detects high-confidence faces</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="minFaceSize">Minimum Face Size (pixels): <span id="minFaceValue">50</span></label>
+                    <input type="range" id="minFaceSize" min="30" max="150" step="10" value="50"
+                        oninput="updateMinFaceValue(this.value)" />
+                    <small style="color: #94a3b8;">Ignore faces smaller than this (improves accuracy)</small>
+                </div>
+
+                <div class="controls">
+                    <button class="btn btn-success" onclick="saveConfig()">💾 Save Configuration</button>
+                    <button class="btn btn-secondary" onclick="loadConfig()">🔄 Load Current Config</button>
+                    <button class="btn btn-secondary" onclick="resetConfig()">🔄 Reset to Defaults</button>
+                </div>
+
+                <div
+                    style="margin-top: 30px; padding: 20px; background: rgba(0, 243, 255, 0.1); border-radius: 12px; border: 1px solid var(--border-glow);">
+                    <h3 style="color: var(--primary-glow); margin-bottom: 15px;">📊 Accuracy Tips</h3>
+                    <ul style="list-style: none; padding: 0; color: #a5b4fc;">
+                        <li style="margin-bottom: 10px;">✓ <strong>Lower Distance Threshold</strong> = More accurate but
+                            may miss some matches</li>
+                        <li style="margin-bottom: 10px;">✓ <strong>Higher Confidence</strong> = Fewer false positives
+                        </li>
+                        <li style="margin-bottom: 10px;">✓ <strong>Upload multiple images</strong> per person for better
+                            accuracy</li>
+                        <li style="margin-bottom: 10px;">✓ <strong>Use good quality images</strong> with clear,
+                            front-facing faces</li>
+                        <li style="margin-bottom: 10px;">✓ <strong>Minimum face size</strong> filters out distant/blurry
+                            faces</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const apiBaseUrl = window.location.origin;
+        let activeStreams = {}; // key: streamId, value: {element, source, type, img, paused, pausedSrc}
+        let currentSearchStream = null;
+        let currentSearchName = null;
+
+        // Tab switching
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Source Type Management
+        function handleSourceTypeChange() {
+            const sourceType = document.getElementById('sourceType').value;
+
+            // Hide all sections
+            document.querySelectorAll('.source-section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show selected section
+            const sectionMap = {
+                'local': 'localCameraSection',
+                'uploaded': 'uploadedVideoSection',
+                'network': 'networkCameraSection',
+                'mobile': 'mobileDeviceSection'
+            };
+
+            if (sectionMap[sourceType]) {
+                document.getElementById(sectionMap[sourceType]).style.display = 'block';
+            }
+
+            // Load data for selected type
+            if (sourceType === 'uploaded') {
+                loadUploadedVideos();
+            } else if (sourceType === 'mobile') {
+                loadMobileDevices();
+            } else if (sourceType === 'local') {
+                discoverLocalCameras();
+            }
+        }
+
+        // Local Camera Functions
+        async function discoverLocalCameras() {
+            try {
+                const response = await fetch(`${apiBaseUrl}/cameras/local`);
+                const data = await response.json();
+
+                if (data.success) {
+                    const select = document.getElementById('localCameraSelect');
+                    select.innerHTML = '';
+
+                    if (data.cameras.length > 0) {
+                        data.cameras.forEach(camera => {
+                            const option = document.createElement('option');
+                            option.value = camera.id;
+                            option.textContent = `${camera.name} (${camera.status})`;
+                            select.appendChild(option);
+                        });
+                    } else {
+                        select.innerHTML = '<option value="">No cameras found</option>';
+                    }
+                }
+            } catch (error) {
+                console.error('Error discovering cameras:', error);
+            }
+        }
+
+        // Uploaded Video Functions
+        async function loadUploadedVideos() {
+            try {
+                const response = await fetch(`${apiBaseUrl}/videos/uploaded`);
+                const data = await response.json();
+
+                if (data.success) {
+                    const select = document.getElementById('uploadedVideoSelect');
+                    select.innerHTML = '';
+
+                    const allVideos = [...(data.videos || []), ...(data.files || [])];
+
+                    if (allVideos.length > 0) {
+                        allVideos.forEach(video => {
+                            const option = document.createElement('option');
+                            option.value = video.path || video.file_path;
+                            option.textContent = video.filename || video.filename;
+                            select.appendChild(option);
+                        });
+                    } else {
+                        select.innerHTML = '<option value="">No videos uploaded</option>';
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading videos:', error);
+            }
+        }
+
+        // Network Camera Functions
+        async function discoverNetworkCameras() {
+            try {
+                const response = await fetch(`${apiBaseUrl}/cameras/network`);
+                const data = await response.json();
+
+                const listDiv = document.getElementById('networkCamerasList');
+                if (data.success && data.cameras.length > 0) {
+                    let html = '<h4>Discovered Network Cameras:</h4>';
+                    data.cameras.forEach(camera => {
+                        html += `<div class="search-result-item">
+                            <div><strong>${camera.name}</strong><br><small>${camera.url || camera.id}</small></div>
+                            <button class="btn btn-primary" onclick="addNetworkCamera('${camera.url || camera.id}')">Add</button>
+                        </div>`;
+                    });
+                    listDiv.innerHTML = html;
+                } else {
+                    listDiv.innerHTML = '<p>No network cameras found. You can manually add a camera URL above.</p>';
+                }
+            } catch (error) {
+                console.error('Error discovering network cameras:', error);
+            }
+        }
+
+        function addNetworkCamera(url) {
+            document.getElementById('networkCameraUrl').value = url;
+        }
+
+        // Mobile Device Functions
+        let activeMobileStreams = {}; // Track active mobile streams
+
+        async function loadMobileDevices() {
+            try {
+                const response = await fetch(`${apiBaseUrl}/mobile/devices`);
+                const data = await response.json();
+
+                const grid = document.getElementById('mobileDevicesGrid');
+                const countSpan = document.getElementById('mobileDeviceCount');
+
+                if (!grid) return;
+
+                if (data.devices && data.devices.length > 0) {
+                    countSpan.textContent = `(${data.devices.length})`;
+
+                    let html = '';
+                    data.devices.forEach(device => {
+                        const isStreaming = activeMobileStreams[device.device_id] !== undefined;
+                        const streamUrl = `${apiBaseUrl}/mobile/stream/${device.device_id}?t=${Date.now()}`;
+
+                        html += `
+                            <div class="mobile-device-card ${isStreaming ? 'streaming' : ''}" id="mobileCard_${device.device_id}">
+                                <div class="device-header">
+                                    <div class="device-id" title="${device.device_id}">📱 ${device.device_id.substring(0, 15)}${device.device_id.length > 15 ? '...' : ''}</div>
+                                    <div class="device-status">
+                                        <div class="status-dot"></div>
+                                        <span style="color: var(--accent-glow);">Active</span>
+                                    </div>
+                                </div>
+                                <div class="device-preview">
+                                    ${isStreaming
+                                ? `<img src="${streamUrl}" alt="Stream from ${device.device_id}" id="mobileStream_${device.device_id}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+                                           <div class="no-stream" style="display: none;"><span>⚠️</span>Stream Error</div>`
+                                : `<div class="no-stream"><span>📷</span>Click Stream to view</div>`
+                            }
+                                </div>
+                                <div class="device-actions">
+                                    ${isStreaming
+                                ? `<button class="btn-stop" onclick="stopMobileStream('${device.device_id}')">⏹ Stop</button>`
+                                : `<button class="btn-stream" onclick="startMobileStream('${device.device_id}')">▶ Stream</button>`
+                            }
+                                    <button class="btn-disconnect" onclick="disconnectMobileDevice('${device.device_id}')">✕</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    grid.innerHTML = html;
+                } else {
+                    countSpan.textContent = '(0)';
+                    grid.innerHTML = `
+                        <div style="text-align: center; color: #94a3b8; padding: 40px; grid-column: 1/-1;">
+                            <div style="font-size: 3em; margin-bottom: 15px;">📱</div>
+                            <div style="font-size: 1.1em; margin-bottom: 10px;">No mobile devices connected</div>
+                            <div style="font-size: 0.9em; color: #64748b;">
+                                Open the mobile app or browser page on your phone<br>
+                                and enter this server's IP address to connect
+                            </div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading mobile devices:', error);
+            }
+        }
+
+        function startMobileStream(deviceId) {
+            activeMobileStreams[deviceId] = true;
+
+            // Also add to main stream view
+            const sourceInfo = {
+                type: 'mobile',
+                source: deviceId,
+                label: `Mobile: ${deviceId.substring(0, 15)}...`
+            };
+            startStream(sourceInfo);
+
+            // Refresh the grid to show streaming state
+            loadMobileDevices();
+        }
+
+        function stopMobileStream(deviceId) {
+            delete activeMobileStreams[deviceId];
+
+            // Also stop from main stream view
+            const streamId = `mobile_${deviceId}`.replace(/[^a-zA-Z0-9_]/g, '_');
+            stopStream(streamId);
+
+            // Refresh the grid
+            loadMobileDevices();
+        }
+
+        async function disconnectMobileDevice(deviceId) {
+            if (!confirm(`Disconnect device ${deviceId}?`)) return;
+
+            try {
+                // Stop stream first
+                stopMobileStream(deviceId);
+
+                // Call disconnect endpoint
+                await fetch(`${apiBaseUrl}/mobile/stream/${deviceId}`, {
+                    method: 'DELETE'
+                });
+
+                // Refresh devices list
+                loadMobileDevices();
+            } catch (error) {
+                console.error('Error disconnecting device:', error);
+            }
+        }
+
+        function startAllMobileStreams() {
+            // Get all mobile device cards and start streaming for each
+            const cards = document.querySelectorAll('.mobile-device-card');
+            cards.forEach(card => {
+                const deviceId = card.id.replace('mobileCard_', '');
+                if (deviceId && !activeMobileStreams[deviceId]) {
+                    startMobileStream(deviceId);
+                }
+            });
+        }
+
+        function stopAllMobileStreams() {
+            Object.keys(activeMobileStreams).forEach(deviceId => {
+                stopMobileStream(deviceId);
+            });
+        }
+
+        // Stream Management Functions
+        function startSelectedStreams() {
+            const sourceType = document.getElementById('sourceType').value;
+            const sources = [];
+
+            if (sourceType === 'local') {
+                const select = document.getElementById('localCameraSelect');
+                Array.from(select.selectedOptions).forEach(option => {
+                    sources.push({ type: 'local', source: parseInt(option.value), label: option.text });
+                });
+            } else if (sourceType === 'uploaded') {
+                const select = document.getElementById('uploadedVideoSelect');
+                Array.from(select.selectedOptions).forEach(option => {
+                    sources.push({ type: 'uploaded', source: option.value, label: option.text });
+                });
+            } else if (sourceType === 'network') {
+                const url = document.getElementById('networkCameraUrl').value.trim();
+                if (url) {
+                    sources.push({ type: 'network', source: url, label: `Network: ${url}` });
+                }
+            } else if (sourceType === 'mobile') {
+                // Get all mobile devices and start them all
+                const cards = document.querySelectorAll('.mobile-device-card');
+                cards.forEach(card => {
+                    const deviceId = card.id.replace('mobileCard_', '');
+                    if (deviceId) {
+                        sources.push({
+                            type: 'mobile',
+                            source: deviceId,
+                            label: `Mobile: ${deviceId.substring(0, 15)}...`
+                        });
+                        activeMobileStreams[deviceId] = true;
+                    }
+                });
+            }
+
+            if (sources.length === 0) {
+                alert('Please select at least one source');
+                return;
+            }
+
+            sources.forEach(sourceInfo => {
+                startStream(sourceInfo);
+            });
+        }
+
+        function startStream(sourceInfo) {
+            const streamId = `${sourceInfo.type}_${sourceInfo.source}`.replace(/[^a-zA-Z0-9_]/g, '_');
+
+            // Remove existing stream if any
+            if (activeStreams[streamId]) {
+                stopStream(streamId);
+            }
+
+            // Create video element
+            const container = document.getElementById('videoStreamsContainer');
+            const videoItem = document.createElement('div');
+            videoItem.className = 'video-item';
+            videoItem.id = `stream_${streamId}`;
+
+            const label = document.createElement('div');
+            label.className = 'video-item-label';
+            label.textContent = sourceInfo.label;
+
+            const img = document.createElement('img');
+            img.className = 'video-stream';
+            img.alt = sourceInfo.label;
+
+            // Create pause/play button
+            const pauseBtn = document.createElement('button');
+            pauseBtn.className = 'btn';
+            pauseBtn.style.cssText = 'position: absolute; top: 10px; right: 50px; padding: 5px 10px; font-size: 0.8em; z-index: 10; background: rgba(0, 243, 255, 0.2); border: 1px solid var(--primary-glow); color: var(--primary-glow);';
+            pauseBtn.textContent = '⏸';
+            pauseBtn.onclick = () => togglePause(streamId);
+
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'btn btn-danger';
+            removeBtn.style.cssText = 'position: absolute; top: 10px; right: 10px; padding: 5px 10px; font-size: 0.8em; z-index: 10;';
+            removeBtn.textContent = '✕';
+            removeBtn.onclick = () => stopStream(streamId);
+
+            // Create paused overlay with model data section
+            const pausedOverlay = document.createElement('div');
+            pausedOverlay.id = `paused_${streamId}`;
+            pausedOverlay.style.cssText = `
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.85);
+                backdrop-filter: blur(5px);
+                display: none;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                z-index: 5;
+                border-radius: 12px;
+                padding: 20px;
+                overflow-y: auto;
+            `;
+
+            // Create model data container
+            const modelDataContainer = document.createElement('div');
+            modelDataContainer.id = `modelData_${streamId}`;
+            modelDataContainer.style.cssText = `
+                width: 100%;
+                max-width: 600px;
+                margin-top: 20px;
+            `;
+
+            pausedOverlay.innerHTML = `
+                <div style="
+                    color: var(--primary-glow);
+                    font-family: 'Orbitron', sans-serif;
+                    font-size: 2em;
+                    font-weight: bold;
+                    text-shadow: 0 0 20px rgba(0, 243, 255, 0.8);
+                    letter-spacing: 3px;
+                    margin-bottom: 20px;
+                ">⏸ PAUSED</div>
+            `;
+            pausedOverlay.appendChild(modelDataContainer);
+
+            videoItem.appendChild(label);
+            videoItem.appendChild(img);
+            videoItem.appendChild(pausedOverlay);
+            videoItem.appendChild(pauseBtn);
+            videoItem.appendChild(removeBtn);
+            container.appendChild(videoItem);
+
+            // Determine stream URL
+            let streamUrl = '';
+            if (sourceInfo.type === 'local') {
+                streamUrl = `${apiBaseUrl}/video_feed/${sourceInfo.source}`;
+            } else if (sourceInfo.type === 'uploaded') {
+                // For uploaded videos, use file path as source parameter
+                streamUrl = `${apiBaseUrl}/video_feed?source=${encodeURIComponent(sourceInfo.source)}`;
+            } else if (sourceInfo.type === 'network') {
+                streamUrl = `${apiBaseUrl}/video_feed?source=${encodeURIComponent(sourceInfo.source)}`;
+            } else if (sourceInfo.type === 'mobile') {
+                streamUrl = `${apiBaseUrl}/mobile/stream/${sourceInfo.source}`;
+            }
+
+            // Add timestamp for cache busting (mobile streams don't use paused parameter)
+            if (sourceInfo.type === 'mobile') {
+                img.src = `${streamUrl}?t=${Date.now()}`;
+            } else {
+                const paused = false; // Start unpaused
+                img.src = `${streamUrl}${streamUrl.includes('?') ? '&' : '?'}t=${Date.now()}&paused=${paused}`;
+            }
+
+            activeStreams[streamId] = {
+                element: videoItem,
+                img: img,
+                source: sourceInfo.source,
+                type: sourceInfo.type,
+                label: sourceInfo.label,
+                paused: false,
+                pausedSrc: null,
+                streamUrl: streamUrl,
+                pauseBtn: pauseBtn,
+                pausedOverlay: pausedOverlay
+            };
+        }
+
+        async function togglePause(streamId) {
+            const stream = activeStreams[streamId];
+            if (!stream) return;
+
+            if (stream.paused) {
+                // Resume stream
+                stream.paused = false;
+                stream.pauseBtn.textContent = '⏸';
+                stream.pauseBtn.style.background = 'rgba(0, 243, 255, 0.2)';
+                stream.pauseBtn.style.borderColor = 'var(--primary-glow)';
+                stream.pauseBtn.style.color = 'var(--primary-glow)';
+                stream.pausedOverlay.style.display = 'none';
+
+                // Call resume endpoint
+                let resumeUrl = `${apiBaseUrl}/video_feed/pause?paused=false`;
+                if (stream.type === 'local') {
+                    resumeUrl += `&source=${stream.source}`;
+                } else if (stream.type === 'uploaded' || stream.type === 'network') {
+                    resumeUrl += `&source=${encodeURIComponent(stream.source)}`;
+                } else if (stream.type === 'mobile') {
+                    resumeUrl += `&source=${encodeURIComponent(stream.source)}`;
+                }
+
+                fetch(resumeUrl, { method: 'POST' }).catch(e => console.error('Error resuming stream:', e));
+
+                // Update stream URL without paused parameter
+                const baseUrl = stream.streamUrl.split('?')[0];
+                stream.img.src = `${baseUrl}?paused=false&t=${Date.now()}`;
+            } else {
+                // Pause stream - show diagnostics
+                stream.paused = true;
+                stream.pauseBtn.textContent = '▶';
+                stream.pauseBtn.style.background = 'rgba(0, 255, 136, 0.2)';
+                stream.pauseBtn.style.borderColor = 'var(--accent-glow)';
+                stream.pauseBtn.style.color = 'var(--accent-glow)';
+                stream.pausedOverlay.style.display = 'flex';
+
+                // Call pause endpoint
+                let pauseUrl = `${apiBaseUrl}/video_feed/pause?paused=true`;
+                if (stream.type === 'local') {
+                    pauseUrl += `&source=${stream.source}`;
+                } else if (stream.type === 'uploaded' || stream.type === 'network') {
+                    pauseUrl += `&source=${encodeURIComponent(stream.source)}`;
+                } else if (stream.type === 'mobile') {
+                    pauseUrl += `&source=${encodeURIComponent(stream.source)}`;
+                }
+
+                fetch(pauseUrl, { method: 'POST' }).catch(e => console.error('Error pausing stream:', e));
+
+                // Update stream URL with paused parameter to show diagnostics
+                const baseUrl = stream.streamUrl.split('?')[0];
+                stream.img.src = `${baseUrl}?paused=true&t=${Date.now()}`;
+
+                // Fetch and display model data
+                await loadModelData(streamId);
+            }
+        }
+
+        async function loadModelData(streamId) {
+            const stream = activeStreams[streamId];
+            if (!stream) return;
+
+            const modelDataContainer = document.getElementById(`modelData_${streamId}`);
+            if (!modelDataContainer) return;
+
+            modelDataContainer.innerHTML = '<div style="color: var(--primary-glow); text-align: center;">Loading model data...</div>';
+
+            try {
+                // Build metadata URL
+                let metadataUrl = `${apiBaseUrl}/video_feed/metadata?`;
+                if (stream.type === 'local') {
+                    metadataUrl += `source=${stream.source}`;
+                } else if (stream.type === 'uploaded' || stream.type === 'network') {
+                    metadataUrl += `source=${encodeURIComponent(stream.source)}`;
+                } else if (stream.type === 'mobile') {
+                    // Mobile streams might not support metadata yet
+                    modelDataContainer.innerHTML = '<div style="color: #94a3b8; text-align: center;">Model data not available for mobile streams</div>';
+                    return;
+                }
+
+                const response = await fetch(metadataUrl);
+                const data = await response.json();
+
+                if (data.success && data.metadata) {
+                    displayModelData(modelDataContainer, data.metadata);
+                } else {
+                    modelDataContainer.innerHTML = '<div style="color: #fca5a5; text-align: center;">Failed to load model data</div>';
+                }
+            } catch (error) {
+                console.error('Error loading model data:', error);
+                modelDataContainer.innerHTML = `<div style="color: #fca5a5; text-align: center;">Error: ${error.message}</div>`;
+            }
+        }
+
+        function displayModelData(container, metadata) {
+            let html = '<div style="color: var(--primary-glow); font-family: \'Orbitron\', sans-serif; font-size: 1.2em; margin-bottom: 15px; text-align: center;">📊 MODEL DATA</div>';
+
+            // Face detections - simplified to show just min distance and nearest face
+            if (metadata.detections && metadata.detections.length > 0) {
+                metadata.detections.forEach((detection, index) => {
+                    const nearestMatch = detection.nearest_match || 'N/A';
+                    const distance = detection.distance ? detection.distance.toFixed(2) : 'N/A';
+                    const recognizedName = detection.recognized_name || 'Unknown';
+
+                    html += `
+                        <div style="
+                            background: rgba(0, 243, 255, 0.15);
+                            border: 2px solid var(--primary-glow);
+                            border-radius: 12px;
+                            padding: 20px;
+                            margin-bottom: 15px;
+                            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+                        ">
+                            <div style="color: var(--primary-glow); font-family: \'Orbitron\', sans-serif; font-size: 1.1em; font-weight: bold; margin-bottom: 15px; text-align: center;">
+                                Face ${index + 1}: ${recognizedName}
+                            </div>
+                            <div style="color: #e0e7ff; font-size: 1.1em; text-align: center; line-height: 1.8;">
+                                <div style="margin-bottom: 10px;">
+                                    <span style="color: var(--accent-glow); font-weight: bold;">Nearest Known Face:</span><br>
+                                    <span style="color: var(--primary-glow); font-size: 1.3em; font-weight: bold;">${nearestMatch}</span>
+                                </div>
+                                <div>
+                                    <span style="color: var(--accent-glow); font-weight: bold;">Min Distance:</span><br>
+                                    <span style="color: var(--primary-glow); font-size: 1.3em; font-weight: bold;">${distance}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                html += '<div style="color: #94a3b8; text-align: center; padding: 40px; font-size: 1.1em;">No faces detected in this frame</div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        function stopStream(streamId) {
+            if (activeStreams[streamId]) {
+                const stream = activeStreams[streamId];
+                stream.img.src = '';
+                stream.element.remove();
+                delete activeStreams[streamId];
+            }
+        }
+
+        function stopAllStreams() {
+            Object.keys(activeStreams).forEach(streamId => {
+                stopStream(streamId);
+            });
+        }
+
+        // Upload Functions
+        function handleImageSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                document.getElementById('imageFileName').textContent = `Selected: ${file.name}`;
+            }
+        }
+
+        function handleVideoSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                document.getElementById('videoFileName').textContent = `Selected: ${file.name}`;
+            }
+        }
+
+        async function uploadImage(event) {
+            event.preventDefault();
+            const alertDiv = document.getElementById('uploadAlert');
+            const formData = new FormData();
+            const fileInput = document.getElementById('imageFile');
+            const label = document.getElementById('imageLabel').value;
+
+            if (!fileInput.files[0]) {
+                alertDiv.innerHTML = '<div class="alert alert-error">Please select an image file</div>';
+                return;
+            }
+
+            formData.append('file', fileInput.files[0]);
+            formData.append('label', label);
+
+            alertDiv.innerHTML = '<div class="alert alert-info">Uploading and processing image...</div>';
+
+            try {
+                const response = await fetch(`${apiBaseUrl}/upload/image`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alertDiv.innerHTML = `<div class="alert alert-success">✅ ${data.message}</div>`;
+                    document.getElementById('imageUploadForm').reset();
+                    document.getElementById('imageFileName').textContent = '';
+                    loadLabels(); // Refresh labels list
+                } else {
+                    alertDiv.innerHTML = `<div class="alert alert-error">❌ ${data.detail || 'Upload failed'}</div>`;
+                }
+            } catch (error) {
+                alertDiv.innerHTML = `<div class="alert alert-error">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        async function uploadVideo(event) {
+            event.preventDefault();
+            const alertDiv = document.getElementById('videoUploadAlert');
+            const formData = new FormData();
+            const fileInput = document.getElementById('videoFile');
+
+            if (!fileInput.files[0]) {
+                alertDiv.innerHTML = '<div class="alert alert-error">Please select a video file</div>';
+                return;
+            }
+
+            formData.append('file', fileInput.files[0]);
+
+            alertDiv.innerHTML = '<div class="alert alert-info">Uploading video...</div>';
+
+            try {
+                const response = await fetch(`${apiBaseUrl}/upload/video`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alertDiv.innerHTML = `<div class="alert alert-success">✅ ${data.message}</div>`;
+                    document.getElementById('videoUploadForm').reset();
+                    document.getElementById('videoFileName').textContent = '';
+                } else {
+                    alertDiv.innerHTML = `<div class="alert alert-error">❌ ${data.detail || 'Upload failed'}</div>`;
+                }
+            } catch (error) {
+                alertDiv.innerHTML = `<div class="alert alert-error">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        // Search Functions
+        async function searchPerson() {
+            const query = document.getElementById('searchInput').value.trim();
+            const alertDiv = document.getElementById('searchAlert');
+            const resultsDiv = document.getElementById('searchResults');
+
+            if (!query) {
+                alertDiv.innerHTML = '<div class="alert alert-error">Please enter a name to search</div>';
+                return;
+            }
+
+            alertDiv.innerHTML = '<div class="alert alert-info">Searching...</div>';
+
+            try {
+                const response = await fetch(`${apiBaseUrl}/search/${encodeURIComponent(query)}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    if (data.results.length > 0) {
+                        let html = '<h3>Search Results:</h3>';
+                        data.results.forEach(result => {
+                            html += `
+                                <div class="search-result-item">
+                                    <div>
+                                        <strong>${result.label}</strong><br>
+                                        <small>Added: ${new Date(result.created_at).toLocaleString()}</small>
+                                    </div>
+                                    <button class="btn btn-primary" onclick="startSearchStreamFor('${result.label}')">Stream</button>
+                                </div>
+                            `;
+                        });
+                        resultsDiv.innerHTML = html;
+                        alertDiv.innerHTML = `<div class="alert alert-success">Found ${data.count} result(s)</div>`;
+                    } else {
+                        resultsDiv.innerHTML = '<p>No results found</p>';
+                        alertDiv.innerHTML = '<div class="alert alert-info">No results found</div>';
+                    }
+                } else {
+                    alertDiv.innerHTML = '<div class="alert alert-error">Search failed</div>';
+                }
+            } catch (error) {
+                alertDiv.innerHTML = `<div class="alert alert-error">Error: ${error.message}</div>`;
+            }
+        }
+
+        function startSearchStream() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (query) {
+                startSearchStreamFor(query);
+            } else {
+                alert('Please enter a name to search first');
+            }
+        }
+
+        let currentSearchViewMode = 'grid'; // 'grid' or 'sequential'
+
+        function startSearchStreamFor(name) {
+            if (currentSearchStream) stopSearchStream();
+
+            currentSearchName = name;
+            updateSearchStream();
+        }
+
+        function updateSearchStream() {
+            if (!currentSearchName) return;
+
+            let streamUrl;
+            if (currentSearchViewMode === 'grid') {
+                streamUrl = `${apiBaseUrl}/video_feed/search/grid/${encodeURIComponent(currentSearchName)}?cols=3`;
+            } else {
+                streamUrl = `${apiBaseUrl}/video_feed/search/${encodeURIComponent(currentSearchName)}`;
+            }
+
+            document.getElementById('searchStreamPanel').style.display = 'block';
+            document.getElementById('searchInfo').innerHTML = `🔍 Searching for <strong>"${currentSearchName}"</strong> across all cameras + mobile devices...`;
+            document.getElementById('searchVideoStream').src = `${streamUrl}&t=${Date.now()}`;
+            currentSearchStream = streamUrl;
+
+            // Update button styles
+            document.getElementById('viewModeGrid').classList.toggle('btn-primary', currentSearchViewMode === 'grid');
+            document.getElementById('viewModeGrid').classList.toggle('btn-secondary', currentSearchViewMode !== 'grid');
+            document.getElementById('viewModeSequential').classList.toggle('btn-primary', currentSearchViewMode === 'sequential');
+            document.getElementById('viewModeSequential').classList.toggle('btn-secondary', currentSearchViewMode !== 'sequential');
+        }
+
+        function setSearchViewMode(mode) {
+            currentSearchViewMode = mode;
+            if (currentSearchName) {
+                updateSearchStream();
+            }
+        }
+
+        function stopSearchStream() {
+            document.getElementById('searchVideoStream').src = '';
+            currentSearchStream = null;
+            currentSearchName = null;
+            document.getElementById('searchStreamPanel').style.display = 'none';
+        }
+
+        // Labels Functions
+        async function loadLabels() {
+            const labelsDiv = document.getElementById('labelsList');
+            labelsDiv.innerHTML = '<p>Loading...</p>';
+
+            try {
+                const response = await fetch(`${apiBaseUrl}/labels`);
+                const data = await response.json();
+
+                if (data.success) {
+                    if (data.labels.length > 0) {
+                        let html = '';
+                        data.labels.forEach(item => {
+                            const label = item.label || item;
+                            const count = item.encoding_count || 1;
+                            html += `
+                                <div class="label-card">
+                                    <div style="cursor: pointer; flex: 1;" onclick="showLabelImages('${label}')">
+                                        <strong style="color: var(--primary-glow);">${label}</strong>
+                                        <br><small style="color: #94a3b8;">${count} encoding${count > 1 ? 's' : ''} - Click to view images</small>
+                                    </div>
+                                    <button class="btn btn-danger" onclick="deleteLabel('${label}')" style="padding: 5px 10px; font-size: 0.8em;">Delete</button>
+                                </div>
+                            `;
+                        });
+                        labelsDiv.innerHTML = html;
+                    } else {
+                        labelsDiv.innerHTML = '<p>No labels registered yet</p>';
+                    }
+                }
+            } catch (error) {
+                labelsDiv.innerHTML = `<p>Error loading labels: ${error.message}</p>`;
+            }
+        }
+
+        async function showLabelImages(label) {
+            // Create or show modal
+            let modal = document.getElementById('imageModal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'imageModal';
+                modal.style.cssText = `
+                    display: none;
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.9);
+                    backdrop-filter: blur(10px);
+                    z-index: 10000;
+                    overflow-y: auto;
+                    padding: 20px;
+                `;
+                document.body.appendChild(modal);
+            }
+
+            modal.innerHTML = `
+                <div style="max-width: 1200px; margin: 0 auto; position: relative;">
+                    <button onclick="closeImageModal()" style="
+                        position: absolute;
+                        top: 10px;
+                        right: 10px;
+                        background: rgba(239, 68, 68, 0.8);
+                        color: white;
+                        border: 2px solid #ef4444;
+                        border-radius: 50%;
+                        width: 40px;
+                        height: 40px;
+                        font-size: 20px;
+                        cursor: pointer;
+                        z-index: 10001;
+                        font-weight: bold;
+                    ">✕</button>
+                    <h2 style="color: var(--primary-glow); font-family: 'Orbitron', sans-serif; text-align: center; margin-bottom: 30px;">
+                        Images for: ${label}
+                    </h2>
+                    <div id="labelImagesContainer" style="
+                        display: grid;
+                        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                        gap: 20px;
+                    "></div>
+                </div>
+            `;
+
+            modal.style.display = 'block';
+
+            try {
+                const response = await fetch(`${apiBaseUrl}/label/${encodeURIComponent(label)}/images`);
+                const data = await response.json();
+
+                const container = document.getElementById('labelImagesContainer');
+
+                if (data.success && data.images.length > 0) {
+                    let html = '';
+                    data.images.forEach((img, index) => {
+                        // Convert absolute path to relative URL
+                        let imageUrl = img.image_path;
+                        if (imageUrl && !imageUrl.startsWith('http')) {
+                            // Extract relative path from absolute path
+                            const uploadsIndex = imageUrl.indexOf('uploads');
+                            if (uploadsIndex !== -1) {
+                                imageUrl = imageUrl.substring(uploadsIndex);
+                            }
+                            // Construct full URL
+                            imageUrl = `${apiBaseUrl}/${imageUrl}`;
+                        }
+
+                        html += `
+                            <div style="
+                                background: var(--bg-card);
+                                border: 2px solid var(--border-glow);
+                                border-radius: 12px;
+                                overflow: hidden;
+                                transition: all 0.3s ease;
+                                cursor: pointer;
+                            " onmouseover="this.style.borderColor='var(--primary-glow)'; this.style.boxShadow='0 0 20px rgba(0, 243, 255, 0.3)'"
+                               onmouseout="this.style.borderColor='var(--border-glow)'; this.style.boxShadow='none'"
+                               onclick="window.open('${imageUrl}', '_blank')">
+                                <img src="${imageUrl}" alt="${label}" style="
+                                    width: 100%;
+                                    height: 250px;
+                                    object-fit: cover;
+                                    display: block;
+                                " onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22250%22 height=%22250%22%3E%3Crect fill=%22%23333%22 width=%22250%22 height=%22250%22/%3E%3Ctext fill=%22%23999%22 font-family=%22sans-serif%22 font-size=%2214%22 dy=%2210.5%22 font-weight=%22bold%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22%3EImage not found%3C/text%3E%3C/svg%3E'">
+                                <div style="padding: 10px; color: #a5b4fc; font-size: 0.9em;">
+                                    ${new Date(img.created_at).toLocaleString()}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    container.innerHTML = html;
+                } else {
+                    container.innerHTML = `<p style="color: #94a3b8; text-align: center; grid-column: 1/-1;">No images found for this label</p>`;
+                }
+            } catch (error) {
+                document.getElementById('labelImagesContainer').innerHTML =
+                    `<p style="color: #fca5a5; text-align: center; grid-column: 1/-1;">Error loading images: ${error.message}</p>`;
+            }
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Close modal on outside click
+        document.addEventListener('click', function (event) {
+            const modal = document.getElementById('imageModal');
+            if (modal && event.target === modal) {
+                closeImageModal();
+            }
+        });
+
+        async function deleteLabel(label) {
+            if (!confirm(`Are you sure you want to delete "${label}"?`)) return;
+
+            try {
+                const response = await fetch(`${apiBaseUrl}/label/${encodeURIComponent(label)}`, {
+                    method: 'DELETE'
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert(data.message);
+                    loadLabels();
+                } else {
+                    alert('Failed to delete label');
+                }
+            } catch (error) {
+                alert(`Error: ${error.message}`);
+            }
+        }
+
+        // Configuration Functions
+        function updateDistanceValue(value) {
+            document.getElementById('distanceValue').textContent = parseFloat(value).toFixed(1);
+        }
+
+        function updateConfidenceValue(value) {
+            document.getElementById('confidenceValue').textContent = value + '%';
+        }
+
+        function updateDetectionValue(value) {
+            document.getElementById('detectionValue').textContent = parseFloat(value).toFixed(2);
+        }
+
+        function updateMinFaceValue(value) {
+            document.getElementById('minFaceValue').textContent = value;
+        }
+
+        async function loadConfig() {
+            try {
+                const response = await fetch(`${apiBaseUrl}/config`);
+                const data = await response.json();
+
+                if (data.success) {
+                    const config = data.config;
+                    document.getElementById('distanceThreshold').value = config.distance_threshold;
+                    document.getElementById('confidenceThreshold').value = config.confidence_threshold * 100;
+                    document.getElementById('detectionScore').value = config.detection_score_threshold;
+                    document.getElementById('minFaceSize').value = config.min_face_size;
+
+                    updateDistanceValue(config.distance_threshold);
+                    updateConfidenceValue(config.confidence_threshold * 100);
+                    updateDetectionValue(config.detection_score_threshold);
+                    updateMinFaceValue(config.min_face_size);
+                }
+            } catch (error) {
+                console.error('Error loading config:', error);
+            }
+        }
+
+        async function saveConfig() {
+            const alertDiv = document.getElementById('configAlert');
+            alertDiv.innerHTML = '<div class="alert alert-info">💾 Saving configuration...</div>';
+
+            const updates = {
+                distance_threshold: parseFloat(document.getElementById('distanceThreshold').value),
+                confidence_threshold: parseFloat(document.getElementById('confidenceThreshold').value) / 100,
+                detection_score_threshold: parseFloat(document.getElementById('detectionScore').value),
+                min_face_size: parseInt(document.getElementById('minFaceSize').value)
+            };
+
+            try {
+                const response = await fetch(`${apiBaseUrl}/config`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(updates)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    let message = '✅ Configuration saved successfully!';
+                    if (data.models_reloaded) {
+                        message += '<br>🔄 Models reloaded successfully';
+                        if (data.reload_reason) {
+                            message += '<br>📋 Reason: ' + data.reload_reason.join(', ');
+                        }
+                    } else {
+                        message += '<br>ℹ️ No model reload needed';
+                    }
+                    alertDiv.innerHTML = `<div class="alert alert-success">${message}</div>`;
+
+                    // Show in console for debugging
+                    console.log('Configuration saved:', data);
+                } else {
+                    alertDiv.innerHTML = `<div class="alert alert-error">❌ ${data.detail || 'Failed to save'}</div>`;
+                }
+            } catch (error) {
+                alertDiv.innerHTML = `<div class="alert alert-error">❌ Error: ${error.message}</div>`;
+                console.error('Error saving config:', error);
+            }
+        }
+
+        async function applyPreset() {
+            const preset = document.getElementById('presetSelect').value;
+            if (!preset) return;
+
+            const alertDiv = document.getElementById('configAlert');
+            alertDiv.innerHTML = '<div class="alert alert-info">🔄 Applying preset and reloading models...</div>';
+
+            try {
+                const response = await fetch(`${apiBaseUrl}/config/preset/${preset}`, {
+                    method: 'POST'
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    let message = `✅ Preset "${preset}" applied successfully!`;
+                    if (data.models_reloaded) {
+                        message += '<br>🔄 Models reloaded successfully';
+                    }
+                    alertDiv.innerHTML = `<div class="alert alert-success">${message}</div>`;
+                    loadConfig(); // Reload to show new values
+                    console.log('Preset applied:', data);
+                } else {
+                    alertDiv.innerHTML = `<div class="alert alert-error">❌ ${data.detail || 'Failed to apply preset'}</div>`;
+                }
+            } catch (error) {
+                alertDiv.innerHTML = `<div class="alert alert-error">❌ Error: ${error.message}</div>`;
+                console.error('Error applying preset:', error);
+            }
+        }
+
+        async function resetConfig() {
+            if (!confirm('Reset all settings to defaults?')) return;
+
+            const alertDiv = document.getElementById('configAlert');
+            alertDiv.innerHTML = '<div class="alert alert-info">Resetting...</div>';
+
+            try {
+                const response = await fetch(`${apiBaseUrl}/config/reset`, {
+                    method: 'POST'
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alertDiv.innerHTML = '<div class="alert alert-success">✅ Configuration reset to defaults!</div>';
+                    loadConfig(); // Reload to show defaults
+                } else {
+                    alertDiv.innerHTML = `<div class="alert alert-error">❌ ${data.detail || 'Failed to reset'}</div>`;
+                }
+            } catch (error) {
+                alertDiv.innerHTML = `<div class="alert alert-error">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        // Initialize
+        window.addEventListener('load', function () {
+            loadLabels();
+            discoverLocalCameras();
+            loadUploadedVideos();
+            loadMobileDevices();
+            loadConfig(); // Load current configuration
+
+            // Display server IP for mobile connection
+            const serverIpCode = document.getElementById('serverIpCode');
+            if (serverIpCode) {
+                serverIpCode.textContent = window.location.hostname + ':' + (window.location.port || '8000');
+            }
+
+            // Auto-refresh mobile devices every 3 seconds
+            setInterval(loadMobileDevices, 3000);
+        });
+
+        // Keep connections alive for active streams (only if not paused)
+        setInterval(function () {
+            Object.keys(activeStreams).forEach(streamId => {
+                const stream = activeStreams[streamId];
+                // Skip paused streams
+                if (stream.paused) return;
+
+                if (stream.img && stream.img.complete && stream.img.naturalHeight === 0) {
+                    // Stream might have failed, try to restart
+                    const sourceInfo = {
+                        type: stream.type,
+                        source: stream.source,
+                        label: stream.label
+                    };
+                    stopStream(streamId);
+                    setTimeout(() => startStream(sourceInfo), 1000);
+                }
+            });
+        }, 5000);
+    </script>
+</body>
+
+</html>

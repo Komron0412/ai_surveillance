@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Camera Stream - AI Surveillance</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-glow: #00f3ff;
+            --secondary-glow: #ff00ff;
+            --accent-glow: #00ff88;
+            --bg-dark: #0a0e27;
+            --bg-card: rgba(15, 23, 42, 0.8);
+            --border-glow: rgba(0, 243, 255, 0.3);
+        }
+
+        body {
+            font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f172a 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 10px;
+            color: #e0e7ff;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            padding: 15px 0;
+        }
+
+        .header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #00f3ff 0%, #ff00ff 50%, #00ff88 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid var(--border-glow);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000;
+            border: 2px solid var(--border-glow);
+            min-height: 200px;
+        }
+
+        #videoPreview {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        #canvas {
+            display: none;
+        }
+
+        .status {
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .status.connected {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--accent-glow);
+            border: 2px solid var(--accent-glow);
+        }
+
+        .status.disconnected {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border: 2px solid #ef4444;
+        }
+
+        .status.connecting {
+            background: rgba(0, 243, 255, 0.2);
+            color: var(--primary-glow);
+            border: 2px solid var(--primary-glow);
+        }
+
+        .btn {
+            padding: 15px 25px;
+            border: 2px solid;
+            border-radius: 10px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: rgba(0, 243, 255, 0.2);
+            color: var(--primary-glow);
+            border-color: var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            background: rgba(0, 243, 255, 0.4);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border-color: #ef4444;
+        }
+
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.4);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .device-info {
+            background: rgba(0, 243, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-glow);
+        }
+
+        .device-info strong {
+            color: var(--primary-glow);
+        }
+
+        .info-text {
+            color: #94a3b8;
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            background: rgba(0, 243, 255, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-glow);
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--primary-glow);
+        }
+
+        .stat-label {
+            font-size: 0.8em;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        .debug-log {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-family: monospace;
+            font-size: 0.75em;
+            max-height: 150px;
+            overflow-y: auto;
+            border: 1px solid var(--border-glow);
+        }
+
+        .debug-log p {
+            margin: 2px 0;
+            color: #94a3b8;
+        }
+
+        .debug-log .error {
+            color: #ef4444;
+        }
+
+        .debug-log .success {
+            color: var(--accent-glow);
+        }
+
+        /* Hidden file input */
+        #cameraInput {
+            display: none;
+        }
+
+        .capture-section {
+            text-align: center;
+            padding: 20px;
+            border: 2px dashed var(--border-glow);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            background: rgba(0, 243, 255, 0.05);
+        }
+
+        .capture-section p {
+            margin-bottom: 15px;
+            color: #94a3b8;
+        }
+
+        .method-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .method-tab {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid var(--border-glow);
+            border-radius: 8px;
+            background: transparent;
+            color: #94a3b8;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .method-tab.active {
+            background: rgba(0, 243, 255, 0.2);
+            color: var(--primary-glow);
+            border-color: var(--primary-glow);
+        }
+
+        .method-content {
+            display: none;
+        }
+
+        .method-content.active {
+            display: block;
+        }
+
+        /* Desktop enhancements */
+        @media (min-width: 768px) {
+            body {
+                padding: 30px;
+            }
+
+            .container {
+                max-width: 800px;
+            }
+
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .video-container {
+                max-height: 500px;
+            }
+
+            #videoPreview {
+                max-height: 500px;
+                object-fit: contain;
+            }
+
+            .stats {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .btn {
+                width: auto;
+                display: inline-block;
+                margin-right: 10px;
+            }
+
+            .buttons-row {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+        }
+
+        /* Camera selection for desktop */
+        .camera-select-wrapper {
+            margin-bottom: 15px;
+        }
+
+        .camera-select-wrapper label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-glow);
+            font-weight: 600;
+        }
+
+        .camera-select-wrapper select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-glow);
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.8);
+            color: #e0e7ff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        .camera-select-wrapper select:focus {
+            outline: none;
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+
+        .device-type-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .device-type-badge.mobile {
+            background: rgba(255, 0, 255, 0.2);
+            color: var(--secondary-glow);
+            border: 1px solid var(--secondary-glow);
+        }
+
+        .device-type-badge.desktop {
+            background: rgba(0, 243, 255, 0.2);
+            color: var(--primary-glow);
+            border: 1px solid var(--primary-glow);
+        }
+
+        .quality-settings {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-glow);
+        }
+
+        .quality-settings h4 {
+            color: var(--primary-glow);
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .quality-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .quality-item {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .quality-item label {
+            display: block;
+            font-size: 0.85em;
+            color: #94a3b8;
+            margin-bottom: 5px;
+        }
+
+        .quality-item select,
+        .quality-item input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border-glow);
+            border-radius: 6px;
+            background: rgba(15, 23, 42, 0.6);
+            color: #e0e7ff;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📹 Camera Stream</h1>
+            <p style="color: #94a3b8;">Stream your camera to AI Surveillance System
+                <span id="deviceTypeBadge" class="device-type-badge desktop">💻 Desktop</span>
+            </p>
+        </div>
+
+        <div class="panel">
+            <div id="status" class="status disconnected">
+                ⚫ Ready to Connect
+            </div>
+
+            <!-- Method Selection Tabs -->
+            <div class="method-tabs">
+                <button class="method-tab" id="captureTab" onclick="switchMethod('capture')">📸 Capture Mode</button>
+                <button class="method-tab active" id="liveTab" onclick="switchMethod('live')">🎥 Live Mode</button>
+            </div>
+
+            <!-- Method 1: Capture Mode (Works on ALL browsers) -->
+            <div id="captureMethod" class="method-content">
+                <div class="capture-section">
+                    <p>📷 <strong>Capture Mode</strong><br>Take photos continuously to stream</p>
+                    <input type="file" id="cameraInput" accept="image/*" capture="environment">
+                    <button class="btn btn-primary" onclick="openCamera()">
+                        📸 Open Camera & Capture
+                    </button>
+                </div>
+                <div id="capturePreview" style="display:none;">
+                    <img id="capturedImage" style="width:100%; border-radius:8px; margin-bottom:10px;">
+                    <div class="buttons-row">
+                        <button class="btn btn-primary" onclick="sendCapturedImage()">
+                            📤 Send & Capture Next
+                        </button>
+                        <button class="btn btn-danger" onclick="stopCapture()">
+                            ⏹ Stop
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Method 2: Live Mode (Requires getUserMedia) -->
+            <div id="liveMethod" class="method-content active">
+                <!-- Camera Selection (Desktop) -->
+                <div class="camera-select-wrapper" id="cameraSelectWrapper">
+                    <label>🎥 Select Camera:</label>
+                    <select id="cameraSelect" onchange="onCameraChange()">
+                        <option value="">Loading cameras...</option>
+                    </select>
+                </div>
+
+                <!-- Quality Settings -->
+                <div class="quality-settings">
+                    <h4>⚙️ Stream Settings</h4>
+                    <div class="quality-row">
+                        <div class="quality-item">
+                            <label>Resolution</label>
+                            <select id="resolutionSelect">
+                                <option value="480">480p (Fast)</option>
+                                <option value="640" selected>640p (Balanced)</option>
+                                <option value="720">720p (HD)</option>
+                                <option value="1080">1080p (Full HD)</option>
+                            </select>
+                        </div>
+                        <div class="quality-item">
+                            <label>Target FPS</label>
+                            <select id="fpsSelect">
+                                <option value="5">5 FPS</option>
+                                <option value="10" selected>10 FPS</option>
+                                <option value="15">15 FPS</option>
+                                <option value="30">30 FPS</option>
+                            </select>
+                        </div>
+                        <div class="quality-item">
+                            <label>Quality</label>
+                            <select id="qualitySelect">
+                                <option value="0.5">Low</option>
+                                <option value="0.7" selected>Medium</option>
+                                <option value="0.85">High</option>
+                                <option value="0.95">Maximum</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-container">
+                    <video id="videoPreview" autoplay muted playsinline webkit-playsinline></video>
+                    <canvas id="canvas"></canvas>
+                </div>
+                <div class="buttons-row">
+                    <button id="startBtn" class="btn btn-primary" onclick="startLiveStream()">
+                        ▶ Start Live Stream
+                    </button>
+                    <button id="stopBtn" class="btn btn-danger" onclick="stopLiveStream()" disabled>
+                        ⏹ Stop Stream
+                    </button>
+                    <button id="refreshCamerasBtn" class="btn"
+                        style="background: rgba(100,116,139,0.2); color: #94a3b8; border-color: #64748b;"
+                        onclick="loadCameras()">
+                        🔄 Refresh Cameras
+                    </button>
+                </div>
+            </div>
+
+            <div class="device-info">
+                <strong>Device ID:</strong> <span id="deviceId">Loading...</span><br>
+                <strong>Device Type:</strong> <span id="deviceType">Detecting...</span><br>
+                <strong>Connection:</strong> <span id="connectionStatus">Not connected</span>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="fpsCount">0</div>
+                    <div class="stat-label">Frames/sec</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="frameCount">0</div>
+                    <div class="stat-label">Total Sent</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="latencyValue">-</div>
+                    <div class="stat-label">Latency (ms)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="resolutionValue">-</div>
+                    <div class="stat-label">Resolution</div>
+                </div>
+            </div>
+
+            <div class="info-text">
+                <strong>📋 Instructions:</strong><br>
+                <strong>Live Mode (Recommended):</strong> Select your camera and click Start. Works on most modern
+                browsers.<br>
+                <strong>Capture Mode:</strong> Manual photo capture - useful for older browsers or restricted
+                environments.<br>
+                <br>
+                <strong>💡 Tips:</strong><br>
+                • On desktop, you can select between multiple cameras (webcam, virtual cameras, etc.)<br>
+                • Lower resolution = faster streaming, higher resolution = better quality
+            </div>
+
+            <div id="httpsWarning" class="info-text"
+                style="background: rgba(239, 68, 68, 0.2); border: 2px solid #ef4444; color: #fca5a5; display: none;">
+                <strong>⚠️ Camera Access Blocked!</strong><br><br>
+                Your browser requires <strong>HTTPS</strong> or <strong>localhost</strong> for camera access.<br><br>
+                <strong>Solutions:</strong><br>
+                1️⃣ If on same computer, use: <a href="http://localhost:8000/mobile"
+                    style="color: var(--primary-glow);">http://localhost:8000/mobile</a><br>
+                2️⃣ For remote access, set up HTTPS<br>
+                3️⃣ Use <strong>Capture Mode</strong> tab above (works over HTTP)
+            </div>
+
+            <div class="debug-log" id="debugLog">
+                <p>Ready...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // UNIVERSAL CAMERA STREAMING
+        // Supports both Mobile and Desktop devices
+        // Method 1: File Input Capture (Works everywhere)
+        // Method 2: Live Stream (getUserMedia)
+        // ============================================
+
+        var STATE = {
+            deviceId: null,
+            websocket: null,
+            isConnected: false,
+            isStreaming: false,
+            videoStream: null,
+            frameCount: 0,
+            fpsCount: 0,
+            fpsFrames: 0,
+            lastFpsTime: Date.now(),
+            captureTimerId: null,
+            currentMethod: 'live',
+            isMobile: false,
+            availableCameras: [],
+            selectedCameraId: null,
+            lastLatency: 0
+        };
+
+        var CONFIG = {
+            wsReconnectDelay: 2000,
+            maxReconnectAttempts: 5,
+            targetFPS: 8,          // Reduced for efficiency
+            jpegQuality: 0.65,     // Lower quality for faster transfer
+            maxImageSize: 480      // Smaller for faster processing
+        };
+
+        // ============================================
+        // DEVICE DETECTION
+        // ============================================
+        function detectDevice() {
+            var ua = navigator.userAgent || navigator.vendor || window.opera;
+            STATE.isMobile = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini|mobile/i.test(ua.toLowerCase());
+
+            var badge = document.getElementById('deviceTypeBadge');
+            var typeSpan = document.getElementById('deviceType');
+
+            if (STATE.isMobile) {
+                badge.className = 'device-type-badge mobile';
+                badge.textContent = '📱 Mobile';
+                typeSpan.textContent = 'Mobile Device';
+                // Default to capture mode on mobile (more reliable)
+                // But keep live as default since it works well now
+            } else {
+                badge.className = 'device-type-badge desktop';
+                badge.textContent = '💻 Desktop';
+                typeSpan.textContent = 'Desktop/Laptop';
+            }
+
+            return STATE.isMobile;
+        }
+
+        // ============================================
+        // CAMERA ENUMERATION (Desktop feature)
+        // ============================================
+        function loadCameras() {
+            var select = document.getElementById('cameraSelect');
+            select.innerHTML = '<option value="">Loading cameras...</option>';
+
+            // Check if mediaDevices is available
+            if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
+                log('Camera enumeration not supported', 'error');
+                select.innerHTML = '<option value="">Default Camera</option>';
+                return;
+            }
+
+            // First try to enumerate without permission
+            navigator.mediaDevices.enumerateDevices()
+                .then(function (devices) {
+                    var cameras = devices.filter(function (d) { return d.kind === 'videoinput'; });
+
+                    // If we got cameras with labels, we already have permission
+                    if (cameras.length > 0 && cameras[0].label) {
+                        displayCameras(cameras);
+                        return;
+                    }
+
+                    // Need to request permission to get labels
+                    log('Requesting camera permission...');
+
+                    return navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+                        .then(function (stream) {
+                            // Stop the stream immediately
+                            stream.getTracks().forEach(function (t) { t.stop(); });
+
+                            // Now enumerate again with labels
+                            return navigator.mediaDevices.enumerateDevices();
+                        })
+                        .then(function (devices) {
+                            var cameras = devices.filter(function (d) { return d.kind === 'videoinput'; });
+                            displayCameras(cameras);
+                        });
+                })
+                .catch(function (err) {
+                    log('Camera access: ' + err.message, 'error');
+                    select.innerHTML = '<option value="">Default Camera (click Start)</option>';
+
+                    // Still allow using default camera
+                    STATE.selectedCameraId = null;
+                });
+        }
+
+        function displayCameras(cameras) {
+            var select = document.getElementById('cameraSelect');
+            STATE.availableCameras = cameras;
+
+            select.innerHTML = '';
+
+            if (cameras.length === 0) {
+                select.innerHTML = '<option value="">No cameras found</option>';
+                log('No cameras found');
+                return;
+            }
+
+            cameras.forEach(function (camera, index) {
+                var option = document.createElement('option');
+                option.value = camera.deviceId;
+                option.textContent = camera.label || ('Camera ' + (index + 1));
+                select.appendChild(option);
+            });
+
+            // Select first camera by default
+            STATE.selectedCameraId = cameras[0].deviceId;
+            select.value = STATE.selectedCameraId;
+
+            log('Found ' + cameras.length + ' camera(s)', 'success');
+        }
+
+        function onCameraChange() {
+            var select = document.getElementById('cameraSelect');
+            STATE.selectedCameraId = select.value;
+            log('Selected camera: ' + (select.options[select.selectedIndex].text || 'Unknown'));
+
+            // If already streaming, restart with new camera
+            if (STATE.isStreaming) {
+                stopLiveStream();
+                setTimeout(startLiveStream, 500);
+            }
+        }
+
+        function getSelectedSettings() {
+            return {
+                resolution: parseInt(document.getElementById('resolutionSelect').value) || 640,
+                fps: parseInt(document.getElementById('fpsSelect').value) || 10,
+                quality: parseFloat(document.getElementById('qualitySelect').value) || 0.7
+            };
+        }
+
+        // ============================================
+        // UTILITIES
+        // ============================================
+        function log(msg, type) {
+            var el = document.getElementById('debugLog');
+            if (el) {
+                var p = document.createElement('p');
+                p.className = type || '';
+                p.textContent = new Date().toLocaleTimeString() + ': ' + msg;
+                el.appendChild(p);
+                el.scrollTop = el.scrollHeight;
+                while (el.children.length > 30) el.removeChild(el.children[1]);
+            }
+            console.log('[Mobile]', msg);
+        }
+
+        function updateStatus(status, msg) {
+            var el = document.getElementById('status');
+            if (el) {
+                el.className = 'status ' + status;
+                el.textContent = msg;
+            }
+        }
+
+        function updateConnectionStatus(msg) {
+            var el = document.getElementById('connectionStatus');
+            if (el) el.textContent = msg;
+        }
+
+        function updateStats() {
+            document.getElementById('frameCount').textContent = STATE.frameCount;
+            var now = Date.now();
+            if (now - STATE.lastFpsTime >= 1000) {
+                STATE.fpsCount = STATE.fpsFrames;
+                STATE.fpsFrames = 0;
+                STATE.lastFpsTime = now;
+            }
+            document.getElementById('fpsCount').textContent = STATE.fpsCount;
+
+            // Update latency
+            if (STATE.lastLatency > 0) {
+                document.getElementById('latencyValue').textContent = STATE.lastLatency;
+            }
+
+            // Update resolution if video is playing
+            var video = document.getElementById('videoPreview');
+            if (video && video.videoWidth && video.videoHeight) {
+                document.getElementById('resolutionValue').textContent = video.videoWidth + 'x' + video.videoHeight;
+            }
+        }
+
+        function generateDeviceId() {
+            try {
+                var id = sessionStorage.getItem('mobileDeviceId');
+                if (id) return id;
+            } catch (e) { }
+            var id = 'mob_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 6);
+            try { sessionStorage.setItem('mobileDeviceId', id); } catch (e) { }
+            return id;
+        }
+
+        // ============================================
+        // WEBSOCKET CONNECTION
+        // ============================================
+        function connectWebSocket() {
+            return new Promise(function (resolve, reject) {
+                if (STATE.websocket && STATE.websocket.readyState === WebSocket.OPEN) {
+                    resolve();
+                    return;
+                }
+
+                var wsUrl = window.location.origin.replace(/^http/, 'ws') + '/mobile/ws/' + STATE.deviceId;
+                log('Connecting to: ' + wsUrl);
+
+                try {
+                    STATE.websocket = new WebSocket(wsUrl);
+                } catch (e) {
+                    reject(new Error('WebSocket creation failed: ' + e.message));
+                    return;
+                }
+
+                var timeout = setTimeout(function () {
+                    reject(new Error('Connection timeout'));
+                }, 10000);
+
+                STATE.websocket.onopen = function () {
+                    clearTimeout(timeout);
+                    STATE.isConnected = true;
+                    updateConnectionStatus('Connected ✓');
+                    log('WebSocket connected', 'success');
+                    resolve();
+                };
+
+                STATE.websocket.onclose = function () {
+                    STATE.isConnected = false;
+                    updateConnectionStatus('Disconnected');
+                    log('WebSocket closed');
+                };
+
+                STATE.websocket.onerror = function (e) {
+                    clearTimeout(timeout);
+                    STATE.isConnected = false;
+                    log('WebSocket error', 'error');
+                    reject(new Error('WebSocket error'));
+                };
+
+                STATE.websocket.onmessage = function (e) {
+                    // Handle server response
+                    try {
+                        var data = JSON.parse(e.data);
+                        if (data.detected) {
+                            log('Face detected: ' + (data.name || 'Unknown'), 'success');
+                        }
+                    } catch (err) { }
+                };
+            });
+        }
+
+        function sendFrame(base64Data) {
+            if (!STATE.websocket || STATE.websocket.readyState !== WebSocket.OPEN) {
+                log('WebSocket not ready', 'error');
+                return false;
+            }
+
+            try {
+                var msg = JSON.stringify({
+                    type: 'frame',
+                    frame: base64Data,
+                    timestamp: Date.now()
+                });
+                STATE.websocket.send(msg);
+                STATE.frameCount++;
+                STATE.fpsFrames++;
+                updateStats();
+                return true;
+            } catch (e) {
+                log('Send error: ' + e.message, 'error');
+                return false;
+            }
+        }
+
+        // ============================================
+        // METHOD SWITCHING
+        // ============================================
+        function switchMethod(method) {
+            STATE.currentMethod = method;
+
+            // Update tabs
+            document.getElementById('captureTab').classList.remove('active');
+            document.getElementById('liveTab').classList.remove('active');
+
+            if (method === 'capture') {
+                document.getElementById('captureTab').classList.add('active');
+            } else {
+                document.getElementById('liveTab').classList.add('active');
+            }
+
+            // Update content
+            document.querySelectorAll('.method-content').forEach(function (content) {
+                content.classList.remove('active');
+            });
+
+            if (method === 'capture') {
+                document.getElementById('captureMethod').classList.add('active');
+            } else {
+                document.getElementById('liveMethod').classList.add('active');
+            }
+
+            // Stop any active streaming
+            stopLiveStream();
+            stopCapture();
+
+            log('Switched to ' + method + ' mode');
+        }
+
+        // ============================================
+        // METHOD 1: CAPTURE MODE (Universal)
+        // Uses <input type="file" capture> - works on ALL mobile browsers
+        // ============================================
+        function openCamera() {
+            log('Opening camera...');
+            updateStatus('connecting', '🟡 Connecting...');
+
+            connectWebSocket()
+                .then(function () {
+                    updateStatus('connected', '🟢 Connected - Tap to Capture');
+                    document.getElementById('cameraInput').click();
+                })
+                .catch(function (err) {
+                    log('Connection failed: ' + err.message, 'error');
+                    updateStatus('disconnected', '❌ Connection Failed');
+                    alert('Could not connect to server. Please try again.');
+                });
+        }
+
+        // Handle captured image
+        document.getElementById('cameraInput').addEventListener('change', function (e) {
+            var file = e.target.files[0];
+            if (!file) return;
+
+            log('Image captured: ' + file.name);
+
+            var reader = new FileReader();
+            reader.onload = function (event) {
+                // Resize image before sending
+                resizeImage(event.target.result, CONFIG.maxImageSize, function (resizedBase64) {
+                    // Show preview
+                    document.getElementById('capturedImage').src = resizedBase64;
+                    document.querySelector('.capture-section').style.display = 'none';
+                    document.getElementById('capturePreview').style.display = 'block';
+
+                    // Send to server
+                    var base64Only = resizedBase64.replace(/^data:image\/\w+;base64,/, '');
+                    if (sendFrame(base64Only)) {
+                        log('Frame sent', 'success');
+                    }
+                });
+            };
+            reader.readAsDataURL(file);
+
+            // Reset input for next capture
+            e.target.value = '';
+        });
+
+        function sendCapturedImage() {
+            // Open camera for next capture
+            document.getElementById('cameraInput').click();
+        }
+
+        function stopCapture() {
+            document.querySelector('.capture-section').style.display = 'block';
+            document.getElementById('capturePreview').style.display = 'none';
+            updateStatus('disconnected', '⚫ Ready');
+        }
+
+        function resizeImage(dataUrl, maxSize, callback) {
+            var img = new Image();
+            img.onload = function () {
+                var canvas = document.createElement('canvas');
+                var ctx = canvas.getContext('2d');
+
+                var w = img.width;
+                var h = img.height;
+
+                if (w > maxSize || h > maxSize) {
+                    if (w > h) {
+                        h = Math.round(h * maxSize / w);
+                        w = maxSize;
+                    } else {
+                        w = Math.round(w * maxSize / h);
+                        h = maxSize;
+                    }
+                }
+
+                canvas.width = w;
+                canvas.height = h;
+                ctx.drawImage(img, 0, 0, w, h);
+                callback(canvas.toDataURL('image/jpeg', CONFIG.jpegQuality));
+            };
+            img.src = dataUrl;
+        }
+
+        // ============================================
+        // METHOD 2: LIVE STREAM MODE
+        // Uses getUserMedia - may not work on all browsers
+        // ============================================
+        function startLiveStream() {
+            log('Starting live stream...');
+            updateStatus('connecting', '🟡 Starting Camera...');
+
+            var startBtn = document.getElementById('startBtn');
+            var stopBtn = document.getElementById('stopBtn');
+            startBtn.disabled = true;
+
+            // Try to get camera
+            getCameraStream()
+                .then(function (stream) {
+                    log('Camera ready', 'success');
+                    STATE.videoStream = stream;
+
+                    var video = document.getElementById('videoPreview');
+                    video.srcObject = stream;
+
+                    return video.play();
+                })
+                .then(function () {
+                    return connectWebSocket();
+                })
+                .then(function () {
+                    STATE.isStreaming = true;
+                    updateStatus('connected', '🟢 Live Streaming');
+                    stopBtn.disabled = false;
+                    startFrameCapture();
+                })
+                .catch(function (err) {
+                    log('Error: ' + err.message, 'error');
+                    updateStatus('disconnected', '❌ ' + err.message);
+                    alert('Live mode failed: ' + err.message + '\n\nTry using Capture Mode instead!');
+                    startBtn.disabled = false;
+                    stopLiveStream();
+                });
+        }
+
+        function getCameraStream() {
+            return new Promise(function (resolve, reject) {
+                // Polyfill for older browsers
+                if (!navigator.mediaDevices) {
+                    navigator.mediaDevices = {};
+                }
+
+                // Polyfill getUserMedia
+                if (!navigator.mediaDevices.getUserMedia) {
+                    navigator.mediaDevices.getUserMedia = function (constraints) {
+                        var getUserMedia = navigator.getUserMedia ||
+                            navigator.webkitGetUserMedia ||
+                            navigator.mozGetUserMedia ||
+                            navigator.msGetUserMedia;
+
+                        if (!getUserMedia) {
+                            return Promise.reject(new Error('getUserMedia not supported'));
+                        }
+
+                        return new Promise(function (res, rej) {
+                            getUserMedia.call(navigator, constraints, res, rej);
+                        });
+                    };
+                }
+
+                // Get settings
+                var settings = getSelectedSettings();
+                log('Requesting camera: ' + settings.resolution + 'p @ ' + settings.fps + 'fps');
+
+                // Build constraints - start simple for better compatibility
+                var constraints = { video: true, audio: false };
+
+                // Try to use advanced constraints if camera is selected
+                if (STATE.selectedCameraId) {
+                    constraints = {
+                        video: { deviceId: { exact: STATE.selectedCameraId } },
+                        audio: false
+                    };
+                }
+
+                // Attempt 1: With selected camera or simple constraints
+                navigator.mediaDevices.getUserMedia(constraints)
+                    .then(function (stream) {
+                        log('Camera stream obtained ✓', 'success');
+                        resolve(stream);
+                    })
+                    .catch(function (err1) {
+                        log('Attempt 1 failed: ' + err1.message);
+
+                        // Attempt 2: Simple video true
+                        navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+                            .then(function (stream) {
+                                log('Camera stream obtained (fallback) ✓', 'success');
+                                resolve(stream);
+                            })
+                            .catch(function (err2) {
+                                log('Attempt 2 failed: ' + err2.message);
+
+                                // Attempt 3: Try with facingMode for mobile
+                                navigator.mediaDevices.getUserMedia({
+                                    video: { facingMode: 'user' },
+                                    audio: false
+                                })
+                                    .then(function (stream) {
+                                        log('Camera stream obtained (facingMode) ✓', 'success');
+                                        resolve(stream);
+                                    })
+                                    .catch(function (err3) {
+                                        log('All attempts failed', 'error');
+                                        var errorMsg = 'Camera access failed. ';
+
+                                        if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
+                                            errorMsg += 'HTTPS required for camera access. ';
+                                        }
+
+                                        if (err3.name === 'NotAllowedError') {
+                                            errorMsg += 'Camera permission denied. Please allow camera access.';
+                                        } else if (err3.name === 'NotFoundError') {
+                                            errorMsg += 'No camera found on this device.';
+                                        } else if (err3.name === 'NotReadableError') {
+                                            errorMsg += 'Camera is in use by another application.';
+                                        } else {
+                                            errorMsg += err3.message || 'Unknown error';
+                                        }
+
+                                        reject(new Error(errorMsg));
+                                    });
+                            });
+                    });
+            });
+        }
+
+        function startFrameCapture() {
+            var video = document.getElementById('videoPreview');
+            var canvas = document.getElementById('canvas');
+            var ctx = canvas.getContext('2d');
+
+            // Get dynamic settings
+            var settings = getSelectedSettings();
+            var interval = 1000 / settings.fps;
+            var maxSize = settings.resolution;
+            var quality = settings.quality;
+
+            log('Streaming at ' + settings.fps + ' FPS, ' + maxSize + 'p, quality ' + (quality * 100).toFixed(0) + '%');
+
+            function capture() {
+                if (!STATE.isStreaming) return;
+
+                STATE.captureTimerId = setTimeout(capture, interval);
+
+                if (!STATE.websocket || STATE.websocket.readyState !== WebSocket.OPEN) return;
+                if (video.readyState < 2) return;
+
+                try {
+                    var sendStart = Date.now();
+
+                    // Set canvas size based on video aspect ratio
+                    var w = Math.min(video.videoWidth, maxSize);
+                    var h = Math.round(video.videoHeight * w / video.videoWidth);
+                    canvas.width = w;
+                    canvas.height = h;
+
+                    // Draw frame
+                    ctx.drawImage(video, 0, 0, w, h);
+
+                    // Get base64 and send
+                    var dataUrl = canvas.toDataURL('image/jpeg', quality);
+                    var base64 = dataUrl.replace(/^data:image\/\w+;base64,/, '');
+
+                    if (sendFrame(base64)) {
+                        STATE.lastLatency = Date.now() - sendStart;
+                    }
+
+                } catch (e) {
+                    log('Capture error: ' + e.message, 'error');
+                }
+            }
+
+            capture();
+        }
+
+        function stopLiveStream() {
+            STATE.isStreaming = false;
+
+            if (STATE.captureTimerId) {
+                clearTimeout(STATE.captureTimerId);
+                STATE.captureTimerId = null;
+            }
+
+            if (STATE.videoStream) {
+                STATE.videoStream.getTracks().forEach(function (t) { t.stop(); });
+                STATE.videoStream = null;
+            }
+
+            var video = document.getElementById('videoPreview');
+            if (video) video.srcObject = null;
+
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('stopBtn').disabled = true;
+            updateStatus('disconnected', '⚫ Stopped');
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+
+        // Detect device type
+        detectDevice();
+
+        // Generate device ID
+        STATE.deviceId = generateDeviceId();
+        document.getElementById('deviceId').textContent = STATE.deviceId;
+
+        log('Device ID: ' + STATE.deviceId);
+        log('Device: ' + (STATE.isMobile ? 'Mobile' : 'Desktop'));
+        log('Browser: ' + navigator.userAgent.substring(0, 50) + '...');
+        log('Protocol: ' + location.protocol);
+
+        // Check camera API availability
+        var isSecureContext = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+
+        if (!isSecureContext) {
+            log('⚠️ Not a secure context (need HTTPS or localhost)', 'error');
+            log('Current URL: ' + location.href);
+
+            // Show warning
+            var warning = document.getElementById('httpsWarning');
+            if (warning) warning.style.display = 'block';
+
+            // Switch to capture mode
+            switchMethod('capture');
+            updateStatus('disconnected', '⚠️ Use localhost or HTTPS for Live Mode');
+
+        } else if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            log('Live mode: Available ✓', 'success');
+            // Load available cameras (especially useful for desktop)
+            loadCameras();
+        } else if (navigator.getUserMedia || navigator.webkitGetUserMedia) {
+            log('Live mode: Legacy API available', 'success');
+            loadCameras();
+        } else {
+            log('Live mode: Not available - use Capture Mode');
+            // Switch to capture mode if live mode not available
+            switchMethod('capture');
+        }
+
+        // Stats counter
+        setInterval(updateStats, 500);
+
+        // Cleanup
+        window.addEventListener('beforeunload', function () {
+            stopLiveStream();
+            if (STATE.websocket) STATE.websocket.close();
+        });
+
+        // Handle visibility change (pause when tab hidden)
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden && STATE.isStreaming) {
+                log('Tab hidden - stream continues in background');
+            }
+        });
+    </script>
+</body>
+
+</html>

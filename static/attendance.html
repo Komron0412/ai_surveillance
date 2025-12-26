@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Attendance - AI Surveillance System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #111827;
+            --bg-card: #1a2332;
+            --bg-hover: #243044;
+            --accent-green: #10b981;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-cyan: #06b6d4;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: #2d3a4f;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent-green);
+        }
+
+        .logo svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            color: var(--text-primary);
+            background: var(--bg-hover);
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: flex;
+            height: calc(100vh - 65px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 350px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 0; /* Important for nested flex scroll */
+        }
+
+        .sidebar-header {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .student-count {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 0.75rem;
+            text-align: center;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-hover);
+        }
+
+        .tab.active {
+            color: var(--accent-green);
+            border-bottom-color: var(--accent-green);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            flex: 1;
+            overflow: hidden;
+            min-height: 0; /* Important for flex scroll */
+        }
+
+        .tab-content.active {
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        /* Student List */
+        .student-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.5rem;
+        }
+
+        .student-card {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .student-card:hover {
+            border-color: var(--accent-blue);
+        }
+
+        .student-card.detected {
+            border-color: var(--accent-green);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .student-card.highlighted {
+            border-color: var(--accent-orange);
+            background: rgba(245, 158, 11, 0.15);
+            animation: pulse 2s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .student-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-hover);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--accent-blue);
+            overflow: hidden;
+        }
+
+        .student-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .student-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .student-name {
+            font-weight: 500;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .student-id {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .student-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .status-badge.present {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+        }
+
+        .status-badge.absent {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--accent-red);
+        }
+
+        .status-badge.pending {
+            background: rgba(148, 163, 184, 0.2);
+            color: var(--text-secondary);
+        }
+
+        .delete-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: none;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--accent-red);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.2s;
+        }
+
+        .student-card:hover .delete-btn {
+            opacity: 1;
+        }
+
+        .delete-btn:hover {
+            background: var(--accent-red);
+            color: white;
+        }
+
+        /* Add Student Form */
+        .add-student-form {
+            padding: 1rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .file-upload {
+            position: relative;
+            border: 2px dashed var(--border-color);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .file-upload:hover {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .file-upload input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .file-upload-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .image-preview {
+            width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0d9668;
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-hover);
+        }
+
+        .btn-danger {
+            background: var(--accent-red);
+            color: white;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Attendance Controls */
+        .attendance-controls {
+            padding: 1rem 1.5rem;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .session-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-left: auto;
+        }
+
+        .session-stat {
+            text-align: center;
+        }
+
+        .session-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .session-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 8px;
+            background: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Video Section */
+        .video-section {
+            flex: 1;
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            overflow: hidden;
+        }
+
+        .video-container {
+            flex: 2;
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-header {
+            padding: 0.75rem 1rem;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .video-title {
+            font-weight: 500;
+        }
+
+        .video-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-muted);
+        }
+
+        .status-dot.live {
+            background: var(--accent-green);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .video-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            position: relative;
+        }
+
+        .video-wrapper video,
+        .video-wrapper canvas,
+        .video-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        #processedFrame {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        #overlayCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .video-wrapper {
+            position: relative;
+        }
+
+        #localVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .video-placeholder {
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .video-placeholder-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Detection Panel */
+        .detection-panel {
+            flex: 1;
+            min-width: 300px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .detection-header {
+            padding: 0.75rem 1rem;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 500;
+        }
+
+        .detection-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.5rem;
+        }
+
+        .detected-student {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--accent-green);
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .detected-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .detected-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .detected-time {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .confidence-bar {
+            margin-top: 0.5rem;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: var(--accent-green);
+        }
+
+        .no-detections {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow: auto;
+        }
+
+        .modal-header {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: none;
+            background: var(--bg-hover);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body {
+            padding: 1.25rem;
+        }
+
+        .modal-footer {
+            padding: 1.25rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 300px;
+            }
+            
+            .video-section {
+                flex-direction: column;
+            }
+            
+            .detection-panel {
+                min-height: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                max-height: 40vh;
+            }
+            
+            .attendance-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .session-info {
+                margin-left: 0;
+                justify-content: center;
+            }
+        }
+
+        /* Camera selection */
+        .camera-select {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        /* Utility classes */
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .text-muted { color: var(--text-muted); }
+        .mt-1 { margin-top: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Class Attendance
+            </div>
+            <a href="/dashboard" class="back-btn">
+                ← Back to Dashboard
+            </a>
+        </div>
+        <div id="sessionStatus" class="text-muted">No active session</div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar: Student Management -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">Students</div>
+                <div class="student-count">
+                    <span id="totalStudents">0</span> registered
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" data-tab="list">📋 List</button>
+                <button class="tab" data-tab="add">➕ Add</button>
+                <button class="tab" data-tab="import">📥 Import</button>
+            </div>
+
+            <!-- Student List Tab -->
+            <div class="tab-content active" id="tab-list">
+                <div class="student-list" id="studentList">
+                    <div class="text-center text-muted" style="padding: 2rem;">
+                        No students registered yet
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Student Tab -->
+            <div class="tab-content" id="tab-add">
+                <div class="add-student-form">
+                    <div class="form-group">
+                        <label class="form-label">Student Name *</label>
+                        <input type="text" class="form-input" id="studentName" placeholder="Enter full name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Student ID (optional)</label>
+                        <input type="text" class="form-input" id="studentId" placeholder="Auto-generated if empty">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Photo *</label>
+                        <div class="file-upload" id="photoUpload">
+                            <input type="file" accept="image/*" id="studentPhoto" capture="user">
+                            <div class="file-upload-icon">📷</div>
+                            <div class="file-upload-text">Click to upload or take photo</div>
+                        </div>
+                        <img id="photoPreview" class="image-preview hidden">
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="addStudent()">
+                        ➕ Add Student
+                    </button>
+                </div>
+            </div>
+
+            <!-- Import Tab -->
+            <div class="tab-content" id="tab-import">
+                <div class="add-student-form">
+                    <div class="form-group">
+                        <label class="form-label">🧾 Generate Excel from Class Photo</label>
+                        <div class="file-upload">
+                            <input type="file" accept="image/*" id="classPhotoExcel">
+                            <div class="file-upload-icon">📷</div>
+                            <div class="file-upload-text">Upload class photo</div>
+                        </div>
+                        <p class="text-muted mt-1" style="font-size: 0.8rem;">
+                            Upload a class photo. The app will detect faces and create an Excel with two sheets: Faces (images, empty name/ID) and Attendance (ID, Name, Status). Students can fill their Name/ID in the Faces sheet. Then re-upload via Import to register students.
+                        </p>
+                        <button class="btn btn-primary btn-block" onclick="generateExcelFromPhoto()">
+                            🔍 Detect Faces & Generate Excel
+                        </button>
+                        <div id="excelDownloadLink" class="text-muted" style="margin-top: 0.5rem; font-size: 0.8rem;"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">🗒️ Generate Attendance Sheet (existing students)</label>
+                            <div class="form-group" style="margin-bottom: 0.5rem;">
+                                <select class="form-input" id="attendanceClassSelect"></select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0.5rem;">
+                                <select class="form-input" id="attendanceSectionSelect"></select>
+                            </div>
+                        <button class="btn btn-primary btn-block" onclick="generateAttendanceSheet()">
+                            📝 Generate Attendance Sheet
+                        </button>
+                        <div id="attendanceSheetLink" class="text-muted" style="margin-top: 0.5rem; font-size: 0.8rem;"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">📊 Excel Import</label>
+                        <div class="file-upload">
+                            <input type="file" accept=".xlsx,.xls,.csv" id="excelFile">
+                            <div class="file-upload-icon">📊</div>
+                            <div class="file-upload-text">Upload Excel or CSV file</div>
+                        </div>
+                        <p class="text-muted mt-1" style="font-size: 0.8rem;">
+                            Excel format: Column 1 = Image (embedded), Column 2 = Name, Column 3 = Student ID.<br>
+                            Images must be embedded directly in the Excel cells. Use the generated Faces sheet, fill names/IDs, then upload here.
+                        </p>
+                        <button class="btn btn-secondary btn-block" onclick="importFromExcel()">
+                            📥 Import Students
+                        </button>
+                        <button class="btn btn-secondary btn-block" style="margin-top: 0.5rem;" onclick="importStudentList()">
+                            📥 Import Student List (Name + ID)
+                        </button>
+                        <div style="margin-top: 0.75rem; padding: 0.75rem; background: var(--bg-card); border-radius: 8px;">
+                            <label class="form-label">📆 Create Timetable</label>
+                            <input type="text" class="form-input" id="ttSubject" placeholder="Subject (required)" style="margin-bottom: 0.35rem;">
+                            <input type="number" class="form-input" id="ttSections" placeholder="# of sections (e.g., 2)" style="margin-bottom: 0.35rem;">
+                            <input type="date" class="form-input" id="ttStartDate" style="margin-bottom: 0.35rem;">
+                            <input type="date" class="form-input" id="ttEndDate" style="margin-bottom: 0.35rem;">
+                            <input type="text" class="form-input" id="ttWeekdays" placeholder="Weekdays (mon,fri)" style="margin-bottom: 0.35rem;">
+                            <button class="btn btn-primary btn-block" onclick="createTimetable()" style="margin-top: 0.35rem;">
+                                🗓️ Create Timetable
+                            </button>
+                            <div id="ttStatus" class="text-muted" style="margin-top: 0.35rem; font-size: 0.8rem;"></div>
+                            <button class="btn btn-danger btn-block" onclick="deleteAllClasses()" style="margin-top: 0.5rem;">
+                                🗑️ Delete ALL Classes
+                            </button>
+                            <button class="btn btn-danger btn-block" onclick="deleteSelectedClass()" style="margin-top: 0.5rem;">
+                                🗑️ Delete Selected Class
+                            </button>
+                        </div>
+                        <div style="margin-top: 0.75rem;">
+                            <button class="btn btn-tertiary btn-block" onclick="loadExcelFiles()" style="background: var(--bg-muted); color: var(--text-primary);">
+                                📂 Show Generated Excel Files
+                            </button>
+                            <a class="btn btn-secondary btn-block" id="downloadClassExcel" href="#" target="_blank" style="margin-top: 0.5rem;">
+                                📄 Download Class Attendance Excel
+                            </a>
+                            <button class="btn btn-tertiary btn-block" onclick="openClassExcel()" style="margin-top: 0.35rem; background: var(--bg-muted); color: var(--text-primary);">
+                                👁️ View Class File (opens in new tab)
+                            </button>
+                            <div id="excelFilesList" class="text-muted" style="margin-top: 0.5rem; font-size: 0.8rem;"></div>
+                        </div>
+                    </div>
+                    
+                    <hr style="margin: 1.5rem 0; border-color: var(--border-color);">
+                    
+                    <button class="btn btn-danger btn-block" onclick="clearAllStudents()">
+                        🗑️ Clear All Students
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Attendance Controls -->
+            <div class="attendance-controls">
+                <div class="control-group">
+                    <label class="form-label" style="margin: 0;">Class:</label>
+                    <select class="form-input" id="mainClassSelect" style="width: 220px;"></select>
+                </div>
+                <div class="control-group">
+                    <label class="form-label" style="margin: 0;">Section:</label>
+                    <select class="form-input" id="mainSectionSelect" style="width: 160px;"></select>
+                </div>
+                
+                <div class="control-group">
+                    <label class="form-label" style="margin: 0;">Source Type:</label>
+                    <select class="camera-select" id="sourceType" onchange="handleSourceTypeChange()">
+                        <option value="local">📷 Local Camera</option>
+                        <option value="mobile">📱 Mobile Device</option>
+                    </select>
+                </div>
+                
+                <div class="control-group" id="localCameraGroup">
+                    <label class="form-label" style="margin: 0;">Camera:</label>
+                    <select class="camera-select" id="cameraSelect">
+                        <option value="">Loading cameras...</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="refreshCameras()" style="padding: 0.5rem 0.75rem;" title="Refresh camera list">🔄</button>
+                </div>
+                
+                <div class="control-group hidden" id="mobileDeviceGroup">
+                    <label class="form-label" style="margin: 0;">Mobile Device:</label>
+                    <select class="camera-select" id="mobileSelect">
+                        <option value="">Loading devices...</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="refreshMobileDevices()" style="padding: 0.5rem 0.75rem;" title="Refresh devices">🔄</button>
+                </div>
+                
+                <button class="btn btn-primary" id="startBtn" onclick="startAttendance()">
+                    ▶️ Start Attendance
+                </button>
+                <button class="btn btn-secondary hidden" id="stopBtn" onclick="stopAttendance()">
+                    ⏹️ Stop
+                </button>
+                <button class="btn btn-secondary" style="margin-left: 0.5rem;" onclick="markTodayFromSession()">
+                    ➕ Mark Today
+                </button>
+                <div class="session-info">
+                    <div class="session-stat">
+                        <div class="session-stat-value" id="presentCount">0</div>
+                        <div class="session-stat-label">Present</div>
+                    </div>
+                    <div class="session-stat">
+                        <div class="session-stat-value" id="absentCount">0</div>
+                        <div class="session-stat-label">Absent</div>
+                    </div>
+                    <div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                        </div>
+                        <div class="text-muted text-center" style="font-size: 0.75rem; margin-top: 0.25rem;">
+                            <span id="progressPercent">0%</span> Complete
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Section -->
+            <div class="video-section">
+                <div class="video-container">
+                    <div class="video-header">
+                        <div class="video-title">📹 Live Feed</div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div class="video-status" id="modelStatus" style="font-size: 0.8rem; color: var(--text-muted);">
+                                🤖 AI: Checking...
+                            </div>
+                            <div class="video-status">
+                                <span class="status-dot" id="statusDot"></span>
+                                <span id="statusText">Offline</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-wrapper">
+                        <video id="localVideo" autoplay playsinline muted class="hidden"></video>
+                        <canvas id="overlayCanvas" class="hidden"></canvas>
+                        <canvas id="captureCanvas" class="hidden"></canvas>
+                        <img id="processedFrame" class="hidden">
+                        <div class="video-placeholder" id="videoPlaceholder">
+                            <div class="video-placeholder-icon">📷</div>
+                            <div>Select a camera and start attendance</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detection-panel">
+                    <div class="detection-header">
+                        🎯 Recently Detected
+                    </div>
+                    <div class="detection-content" id="detectionList">
+                        <div class="no-detections">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">👀</div>
+                            <div>Waiting for detections...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Photo Modal -->
+    <div class="modal-overlay" id="photoModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Add Photo for Student</div>
+                <button class="modal-close" onclick="closePhotoModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalStudentName" style="margin-bottom: 1rem;"></p>
+                <div class="file-upload">
+                    <input type="file" accept="image/*" id="modalPhoto" capture="user">
+                    <div class="file-upload-icon">📷</div>
+                    <div class="file-upload-text">Click to upload photo</div>
+                </div>
+                <img id="modalPhotoPreview" class="image-preview hidden">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closePhotoModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveStudentPhoto()">Save Photo</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let students = [];
+        let currentSession = null;
+        let websocket = null;
+        let mediaStream = null;
+        let frameInterval = null;
+        let recentDetections = [];
+        let currentStudentForPhoto = null;
+
+        // Elements
+        const studentList = document.getElementById('studentList');
+        const totalStudents = document.getElementById('totalStudents');
+        const cameraSelect = document.getElementById('cameraSelect');
+        const localVideo = document.getElementById('localVideo');
+        const captureCanvas = document.getElementById('captureCanvas');
+        const processedFrame = document.getElementById('processedFrame');
+        const videoPlaceholder = document.getElementById('videoPlaceholder');
+        const detectionList = document.getElementById('detectionList');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const mainClassSelect = document.getElementById('mainClassSelect');
+        const mainSectionSelect = document.getElementById('mainSectionSelect');
+        const attendanceClassSelect = document.getElementById('attendanceClassSelect');
+        const attendanceSectionSelect = document.getElementById('attendanceSectionSelect');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStudents();
+            getCameras();
+            loadMobileDevices();
+            setupTabs();
+            setupPhotoPreview();
+            checkModelStatus();
+            loadClasses();
+            if (attendanceClassSelect) {
+                attendanceClassSelect.addEventListener('change', () => {
+                    loadSectionsForClass('attendanceSectionSelect', attendanceClassSelect.value);
+                        updateDownloadLink(attendanceClassSelect.value);
+                });
+            }
+            if (mainClassSelect) {
+                mainClassSelect.addEventListener('change', () => {
+                    loadSectionsForClass('mainSectionSelect', mainClassSelect.value);
+                        updateDownloadLink(mainClassSelect.value);
+                });
+            }
+        });
+
+        // Handle source type change
+        function handleSourceTypeChange() {
+            const sourceType = document.getElementById('sourceType').value;
+            const localGroup = document.getElementById('localCameraGroup');
+            const mobileGroup = document.getElementById('mobileDeviceGroup');
+            
+            if (sourceType === 'local') {
+                localGroup.classList.remove('hidden');
+                mobileGroup.classList.add('hidden');
+            } else {
+                localGroup.classList.add('hidden');
+                mobileGroup.classList.remove('hidden');
+                loadMobileDevices(); // Refresh mobile devices
+            }
+        }
+
+        // Load mobile devices
+        async function loadMobileDevices() {
+            const mobileSelect = document.getElementById('mobileSelect');
+            try {
+                const response = await fetch('/mobile/devices');
+                const data = await response.json();
+                
+                mobileSelect.innerHTML = '<option value="">Select mobile device...</option>';
+                
+                if (!data.devices || data.devices.length === 0) {
+                    mobileSelect.innerHTML += '<option value="" disabled>No mobile devices connected</option>';
+                    return;
+                }
+                
+                data.devices.forEach(device => {
+                    const option = document.createElement('option');
+                    option.value = device.device_id;
+                    option.textContent = `📱 ${device.device_id} (${device.status})`;
+                    if (device.status !== 'active') {
+                        option.disabled = true;
+                    }
+                    mobileSelect.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading mobile devices:', error);
+                mobileSelect.innerHTML = '<option value="">Error loading devices</option>';
+            }
+        }
+
+        // Refresh mobile devices
+        async function refreshMobileDevices() {
+            const mobileSelect = document.getElementById('mobileSelect');
+            mobileSelect.innerHTML = '<option value="">Loading devices...</option>';
+            await loadMobileDevices();
+        }
+
+        // Check AI model status
+        async function checkModelStatus() {
+            const modelStatus = document.getElementById('modelStatus');
+            try {
+                const response = await fetch('/attendance/model-status');
+                const data = await response.json();
+                if (data.available) {
+                    modelStatus.innerHTML = '🤖 AI: <span style="color: var(--accent-green);">Ready</span>';
+                } else {
+                    modelStatus.innerHTML = '🤖 AI: <span style="color: var(--accent-orange);">Limited</span>';
+                }
+            } catch (error) {
+                modelStatus.innerHTML = '🤖 AI: <span style="color: var(--accent-red);">Error</span>';
+            }
+        }
+
+        // Tab switching
+        function setupTabs() {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(`tab-${tab.dataset.tab}`).classList.add('active');
+                });
+            });
+        }
+
+        // Photo preview
+        function setupPhotoPreview() {
+            document.getElementById('studentPhoto').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const preview = document.getElementById('photoPreview');
+                    preview.src = URL.createObjectURL(file);
+                    preview.classList.remove('hidden');
+                }
+            });
+
+            document.getElementById('modalPhoto').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const preview = document.getElementById('modalPhotoPreview');
+                    preview.src = URL.createObjectURL(file);
+                    preview.classList.remove('hidden');
+                }
+            });
+        }
+
+        // Load students
+        async function loadStudents() {
+            try {
+                const response = await fetch('/attendance/students');
+                const data = await response.json();
+                students = data.students;
+                renderStudentList();
+            } catch (error) {
+                console.error('Error loading students:', error);
+            }
+        }
+
+        // Render student list
+        function renderStudentList() {
+            totalStudents.textContent = students.length;
+            
+            if (students.length === 0) {
+                studentList.innerHTML = `
+                    <div class="text-center text-muted" style="padding: 2rem;">
+                        No students registered yet
+                    </div>
+                `;
+                return;
+            }
+
+            studentList.innerHTML = students.map(student => {
+                const attendance = currentSession?.attendance?.[student.id];
+                const isPresent = attendance?.present;
+                const hasPhoto = student.image;
+                
+                return `
+                    <div class="student-card ${isPresent ? 'detected' : ''}" data-id="${student.id}">
+                        <div class="student-avatar">
+                            ${hasPhoto 
+                                ? `<img src="/attendance/students/${student.id}/image" alt="${student.name}">`
+                                : student.name.charAt(0).toUpperCase()
+                            }
+                        </div>
+                        <div class="student-info">
+                            <div class="student-name">${student.name}</div>
+                            <div class="student-id">${student.id}</div>
+                        </div>
+                        <div class="student-status">
+                            ${currentSession 
+                                ? `<span class="status-badge ${isPresent ? 'present' : 'pending'}">
+                                    ${isPresent ? '✓ Present' : '○ Waiting'}
+                                   </span>`
+                                : (hasPhoto 
+                                    ? `<span class="status-badge" style="background: rgba(16, 185, 129, 0.2); color: var(--accent-green);">📷</span>`
+                                    : `<button class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;" onclick="openPhotoModal('${student.id}', '${student.name}')">Add Photo</button>`
+                                  )
+                            }
+                        </div>
+                        ${!currentSession ? `
+                            <button class="delete-btn" onclick="deleteStudent('${student.id}')" title="Delete">
+                                🗑️
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Add student
+        async function addStudent() {
+            const name = document.getElementById('studentName').value.trim();
+            const studentId = document.getElementById('studentId').value.trim();
+            const photoInput = document.getElementById('studentPhoto');
+
+            if (!name) {
+                alert('Please enter student name');
+                return;
+            }
+
+            if (!photoInput.files[0]) {
+                alert('Please select a photo');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('name', name);
+            if (studentId) formData.append('student_id', studentId);
+            formData.append('image', photoInput.files[0]);
+
+            try {
+                const response = await fetch('/attendance/students', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    alert(`Student "${name}" added successfully!`);
+                    document.getElementById('studentName').value = '';
+                    document.getElementById('studentId').value = '';
+                    photoInput.value = '';
+                    document.getElementById('photoPreview').classList.add('hidden');
+                    loadStudents();
+                    // Switch to list tab
+                    document.querySelector('.tab[data-tab="list"]').click();
+                } else {
+                    alert('Error: ' + (data.detail || 'Failed to add student'));
+                }
+            } catch (error) {
+                console.error('Error adding student:', error);
+                alert('Error adding student');
+            }
+        }
+
+        // Delete student
+        async function deleteStudent(studentId) {
+            if (!confirm('Are you sure you want to delete this student?')) return;
+
+            try {
+                const response = await fetch(`/attendance/students/${studentId}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    loadStudents();
+                } else {
+                    alert('Failed to delete student');
+                }
+            } catch (error) {
+                console.error('Error deleting student:', error);
+            }
+        }
+
+        // Import from Excel
+        async function importFromExcel() {
+            const fileInput = document.getElementById('excelFile');
+            if (!fileInput.files[0]) {
+                alert('Please select an Excel or CSV file');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            try {
+                const response = await fetch('/attendance/students/import-excel', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    let message = `✅ ${data.message}`;
+                    if (data.images_imported !== undefined) {
+                        message += `\n📷 ${data.images_imported} images imported`;
+                        if (data.images_imported < data.imported) {
+                            message += `\n⚠️ ${data.imported - data.images_imported} students need photos added manually`;
+                        }
+                    }
+                    alert(message);
+                    fileInput.value = '';
+                    loadStudents();
+                } else {
+                    alert('Error: ' + (data.detail || 'Failed to import'));
+                }
+            } catch (error) {
+                console.error('Error importing:', error);
+                alert('Error importing students');
+            }
+        }
+
+        // Generate Excel from class photo (faces + attendance)
+        async function generateExcelFromPhoto() {
+            const fileInput = document.getElementById('classPhotoExcel');
+            const linkEl = document.getElementById('excelDownloadLink');
+
+            if (!fileInput.files[0]) {
+                alert('Please select a class photo');
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('file', fileInput.files[0]);
+
+                const response = await fetch('/attendance/excel/upload-class-photo', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    linkEl.innerHTML = `✅ ${data.message} <br> <a href="${data.download_url}" target="_blank">Download Excel (${data.file})</a>`;
+                    fileInput.value = '';
+                } else {
+                    alert('Error: ' + (data.detail || 'Failed to generate Excel'));
+                }
+            } catch (error) {
+                console.error('Error generating Excel:', error);
+                alert('Error generating Excel: ' + error.message);
+            }
+        }
+
+        // List generated Excel files
+        async function loadExcelFiles() {
+            const listEl = document.getElementById('excelFilesList');
+            listEl.textContent = 'Loading...';
+            try {
+                const response = await fetch('/attendance/excel/list');
+                const data = await response.json();
+                if (data.files && data.files.length) {
+                    const links = data.files.map(f => `<a href="/attendance/excel/download?filename=${encodeURIComponent(f)}" target="_blank">${f}</a>`).join('<br>');
+                    listEl.innerHTML = links;
+                } else {
+                    listEl.textContent = 'No generated Excel files found.';
+                }
+            } catch (error) {
+                console.error('Error loading Excel files:', error);
+                listEl.textContent = 'Error loading files.';
+            }
+        }
+
+        // Import student list (Name + ID, no images)
+        async function importStudentList() {
+            const fileInput = document.getElementById('excelFile');
+            if (!fileInput.files[0]) {
+                alert('Please select an Excel or CSV file');
+                return;
+            }
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+            try {
+                const response = await fetch('/attendance/students/import-list', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                if (data.success) {
+                    alert(`Imported ${data.imported} students. Duplicates skipped: ${data.skipped_duplicate || 0}`);
+                    fileInput.value = '';
+                    loadStudents();
+                } else {
+                    alert('Error: ' + (data.detail || 'Failed to import student list'));
+                }
+            } catch (error) {
+                console.error('Error importing student list:', error);
+                alert('Error importing student list: ' + error.message);
+            }
+        }
+
+        // Generate attendance sheet from existing students
+        async function generateAttendanceSheet() {
+            const classId = document.getElementById('attendanceClassSelect').value;
+            const section = document.getElementById('attendanceSectionSelect').value;
+            const linkEl = document.getElementById('attendanceSheetLink');
+            linkEl.textContent = 'Generating...';
+            if (!classId) {
+                linkEl.textContent = 'Class is required.';
+                alert('Please select a class.');
+                return;
+            }
+            if (!section) {
+                linkEl.textContent = 'Section is required.';
+                alert('Please select a section.');
+                return;
+            }
+            try {
+                const formData = new FormData();
+                formData.append('class_id', classId);
+                formData.append('section', section);
+
+                const response = await fetch('/attendance/excel/generate-attendance-sheet', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    linkEl.innerHTML = `✅ ${data.message} <br> <a href="${data.download_url}" target="_blank">Download (${data.filename})</a>`;
+                } else {
+                    linkEl.textContent = 'Error generating sheet.';
+                    alert('Error: ' + (data.detail || 'Failed to generate attendance sheet'));
+                }
+            } catch (error) {
+                console.error('Error generating attendance sheet:', error);
+                linkEl.textContent = 'Error generating sheet.';
+                alert('Error generating attendance sheet: ' + error.message);
+            }
+        }
+
+        // Timetable creation
+        async function createTimetable() {
+            const subject = document.getElementById('ttSubject').value.trim();
+            const sections = parseInt(document.getElementById('ttSections').value, 10);
+            const startDate = document.getElementById('ttStartDate').value;
+            const endDate = document.getElementById('ttEndDate').value;
+            const weekdays = document.getElementById('ttWeekdays').value.trim() || 'mon,wed,fri';
+            const statusEl = document.getElementById('ttStatus');
+            statusEl.textContent = 'Creating...';
+            if (!subject || !sections || !startDate || !endDate) {
+                statusEl.textContent = 'Subject, sections, start and end dates are required.';
+                alert('Fill subject, sections, start date, end date.');
+                return;
+            }
+            try {
+                const formData = new FormData();
+                formData.append('subject', subject);
+                formData.append('sections_count', sections);
+                formData.append('start_date', startDate);
+                formData.append('end_date', endDate);
+                formData.append('weekdays', weekdays);
+
+                const response = await fetch('/attendance/excel/create-timetable', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                if (data.success) {
+                    statusEl.textContent = `Timetable created. Sections: ${data.sections.map(s => s.name).join(', ')}`;
+                    await loadClasses(); // refresh class dropdowns
+                } else {
+                    statusEl.textContent = 'Error creating timetable.';
+                    alert('Error: ' + (data.detail || 'Failed to create timetable'));
+                }
+            } catch (error) {
+                console.error('Error creating timetable:', error);
+                statusEl.textContent = 'Error creating timetable.';
+                alert('Error creating timetable: ' + error.message);
+            }
+        }
+
+        async function loadClasses() {
+            try {
+                const res = await fetch('/attendance/classes');
+                const data = await res.json();
+                const select = document.getElementById('attendanceClassSelect');
+                const mainSelect = document.getElementById('mainClassSelect');
+                const dlLink = document.getElementById('downloadClassExcel');
+                select.innerHTML = '<option value="">Select Class</option>';
+                mainSelect.innerHTML = '<option value="">Select Class</option>';
+                dlLink.href = '#';
+                if (data.classes) {
+                    data.classes.forEach(c => {
+                        const opt = document.createElement('option');
+                        opt.value = c.id;
+                        opt.textContent = `${c.subject} (${c.sections.length} section${c.sections.length>1?'s':''})`;
+                        select.appendChild(opt);
+                        const opt2 = document.createElement('option');
+                        opt2.value = c.id;
+                        opt2.textContent = opt.textContent;
+                        mainSelect.appendChild(opt2);
+                    });
+                }
+                if (select.options.length > 1) {
+                    select.selectedIndex = 1;
+                    loadSectionsForClass('attendanceSectionSelect', select.value);
+                    updateDownloadLink(select.value);
+                }
+                if (mainSelect.options.length > 1) {
+                    mainSelect.selectedIndex = 1;
+                    loadSectionsForClass('mainSectionSelect', mainSelect.value);
+                }
+            } catch (e) {
+                console.error('Error loading classes', e);
+            }
+        }
+
+        async function loadSectionsForClass(targetSelectId, classId) {
+            const select = document.getElementById(targetSelectId);
+            select.innerHTML = '<option value="">Select Section</option>';
+            if (!classId) return;
+            try {
+                const res = await fetch(`/attendance/classes/${classId}/sections`);
+                const data = await res.json();
+                if (data.sections) {
+                    data.sections.forEach(s => {
+                        const opt = document.createElement('option');
+                        opt.value = s.name;
+                        opt.textContent = s.name;
+                        select.appendChild(opt);
+                    });
+                }
+            } catch (e) {
+                console.error('Error loading sections', e);
+            }
+        }
+
+        function updateDownloadLink(classId) {
+            const dlLink = document.getElementById('downloadClassExcel');
+            if (classId) {
+                dlLink.href = `/attendance/excel/download?filename=attendance_${classId}.xlsx`;
+            } else {
+                dlLink.href = '#';
+            }
+        }
+
+        function openClassExcel() {
+            const dlLink = document.getElementById('downloadClassExcel');
+            if (dlLink && dlLink.href && dlLink.href !== '#') {
+                window.open(dlLink.href, '_blank');
+            } else {
+                alert('Select a class first.');
+            }
+        }
+
+        async function deleteAllClasses() {
+            if (!confirm('Delete ALL classes and their files?')) return;
+            try {
+                const res = await fetch('/attendance/classes', { method: 'DELETE' });
+                const data = await res.json();
+                if (data.success) {
+                    alert('All classes deleted');
+                    loadClasses();
+                } else {
+                    alert('Error: ' + (data.detail || 'Failed to delete classes'));
+                }
+            } catch (e) {
+                console.error('Error deleting all classes', e);
+                alert('Error deleting classes: ' + e.message);
+            }
+        }
+
+        async function deleteSelectedClass() {
+            const classId = document.getElementById('attendanceClassSelect').value || document.getElementById('mainClassSelect').value;
+            if (!classId) {
+                alert('Select a class to delete');
+                return;
+            }
+            if (!confirm('Delete this class and its file?')) return;
+            try {
+                const res = await fetch(`/attendance/classes/${classId}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (data.success) {
+                    alert('Class deleted');
+                    loadClasses();
+                } else {
+                    alert('Error: ' + (data.detail || 'Failed to delete class'));
+                }
+            } catch (e) {
+                console.error('Error deleting class', e);
+                alert('Error deleting class: ' + e.message);
+            }
+        }
+
+        // Mark today's attendance using current session
+        async function markTodayFromSession() {
+            if (!currentSession || !currentSession.id) {
+                alert('No active session to mark.');
+                return;
+            }
+            const classId = currentSession.class_id || document.getElementById('mainClassSelect').value;
+            const section = currentSession.section || document.getElementById('mainSectionSelect').value;
+            if (!classId || !section) {
+                alert('Select class and section first.');
+                return;
+            }
+            try {
+                const formData = new FormData();
+                formData.append('class_id', classId);
+                formData.append('section', section);
+                formData.append('session_id', currentSession.id);
+                const response = await fetch('/attendance/excel/mark-today', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                if (data.success) {
+                    alert(`Marked attendance for ${data.date}`);
+                } else {
+                    alert('Error: ' + (data.detail || 'Failed to mark attendance'));
+                }
+            } catch (error) {
+                console.error('Error marking attendance:', error);
+                alert('Error marking attendance: ' + error.message);
+            }
+        }
+
+        // Clear all students
+        async function clearAllStudents() {
+            if (!confirm('Are you sure you want to delete ALL students? This cannot be undone.')) return;
+            if (!confirm('This will delete all student data and photos. Continue?')) return;
+
+            try {
+                const response = await fetch('/attendance/students/clear-all', {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    loadStudents();
+                }
+            } catch (error) {
+                console.error('Error clearing students:', error);
+            }
+        }
+
+        // Photo modal
+        function openPhotoModal(studentId, studentName) {
+            currentStudentForPhoto = studentId;
+            document.getElementById('modalStudentName').textContent = `Adding photo for: ${studentName}`;
+            document.getElementById('modalPhoto').value = '';
+            document.getElementById('modalPhotoPreview').classList.add('hidden');
+            document.getElementById('photoModal').classList.add('active');
+        }
+
+        function closePhotoModal() {
+            document.getElementById('photoModal').classList.remove('active');
+            currentStudentForPhoto = null;
+        }
+
+        async function saveStudentPhoto() {
+            const photoInput = document.getElementById('modalPhoto');
+            if (!photoInput.files[0] || !currentStudentForPhoto) {
+                alert('Please select a photo');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('image', photoInput.files[0]);
+
+            try {
+                const response = await fetch(`/attendance/students/${currentStudentForPhoto}/photo`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    closePhotoModal();
+                    loadStudents();
+                } else {
+                    alert('Error: ' + (data.detail || 'Failed to save photo'));
+                }
+            } catch (error) {
+                console.error('Error saving photo:', error);
+                alert('Error saving photo');
+            }
+        }
+
+        // Get cameras
+        async function getCameras() {
+            try {
+                // First, request camera permission to get device labels
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                    // Stop the stream immediately, we just needed permission
+                    stream.getTracks().forEach(track => track.stop());
+                } catch (permErr) {
+                    console.log('Camera permission not granted yet:', permErr.message);
+                }
+
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                const cameras = devices.filter(d => d.kind === 'videoinput');
+                
+                cameraSelect.innerHTML = '<option value="">Select camera...</option>';
+                
+                if (cameras.length === 0) {
+                    cameraSelect.innerHTML = '<option value="">No cameras found</option>';
+                    return;
+                }
+
+                cameras.forEach((camera, index) => {
+                    const option = document.createElement('option');
+                    option.value = camera.deviceId;
+                    option.textContent = camera.label || `Camera ${index + 1}`;
+                    cameraSelect.appendChild(option);
+                });
+
+                // Auto-select first camera if only one exists
+                if (cameras.length === 1) {
+                    cameraSelect.selectedIndex = 1;
+                }
+            } catch (error) {
+                console.error('Error getting cameras:', error);
+                cameraSelect.innerHTML = '<option value="">Camera error: ' + error.message + '</option>';
+            }
+        }
+
+        // Refresh cameras button handler
+        async function refreshCameras() {
+            cameraSelect.innerHTML = '<option value="">Loading cameras...</option>';
+            await getCameras();
+        }
+
+        // Start attendance
+        async function startAttendance() {
+            const classId = document.getElementById('mainClassSelect').value;
+            const classText = document.getElementById('mainClassSelect').selectedOptions[0]?.textContent || '';
+            const section = document.getElementById('mainSectionSelect').value;
+            const sourceType = document.getElementById('sourceType').value;
+            const cameraId = cameraSelect.value;
+            const mobileId = document.getElementById('mobileSelect').value;
+
+            if (!classId) {
+                alert('Please select a class');
+                return;
+            }
+            if (!section) {
+                alert('Please select a section');
+                return;
+            }
+
+            if (sourceType === 'local' && !cameraId) {
+                alert('Please select a camera');
+                return;
+            }
+
+            if (sourceType === 'mobile' && !mobileId) {
+                alert('Please select a mobile device');
+                return;
+            }
+
+            if (students.length === 0) {
+                alert('Please add students first');
+                return;
+            }
+
+            // Start video source
+            if (sourceType === 'local') {
+                try {
+                    mediaStream = await navigator.mediaDevices.getUserMedia({
+                        video: { deviceId: cameraId, width: 640, height: 480 }
+                    });
+                    localVideo.srcObject = mediaStream;
+                    localVideo.classList.remove('hidden');
+                    document.getElementById('overlayCanvas').classList.remove('hidden');
+                    processedFrame.classList.add('hidden');
+                    videoPlaceholder.classList.add('hidden');
+                } catch (error) {
+                    console.error('Camera error:', error);
+                    alert('Cannot access camera');
+                    return;
+                }
+            } else {
+                // For mobile source, we'll receive frames via WebSocket
+                videoPlaceholder.innerHTML = `
+                    <div class="video-placeholder-icon">📱</div>
+                    <div>Waiting for mobile stream: ${mobileId}</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                        Make sure the mobile device is streaming
+                    </div>
+                `;
+            }
+
+            // Create session
+            try {
+                const formData = new FormData();
+                formData.append('class_name', `${classText} - ${section}`);
+                formData.append('source_type', sourceType);
+                if (sourceType === 'mobile') {
+                    formData.append('mobile_device_id', mobileId);
+                }
+
+                const response = await fetch('/attendance/sessions/start', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    currentSession = data.session;
+                    currentSession.source_type = sourceType;
+                    currentSession.mobile_device_id = mobileId;
+                    updateSessionUI();
+                    
+                    if (sourceType === 'local') {
+                        connectWebSocket();
+                        startFrameCapture();
+                    } else {
+                        // For mobile, connect to mobile stream WebSocket
+                        connectMobileWebSocket(mobileId);
+                    }
+                    
+                    startBtn.classList.add('hidden');
+                    stopBtn.classList.remove('hidden');
+                    currentSession.class_id = classId;
+                    currentSession.section = section;
+                    currentSession.class_label = classText;
+                    document.getElementById('sessionStatus').textContent = `Session: ${currentSession.id} | ${classText} | ${section} (${sourceType})`;
+                    document.getElementById('statusDot').classList.add('live');
+                    document.getElementById('statusText').textContent = 'Live';
+                }
+            } catch (error) {
+                console.error('Error starting session:', error);
+                alert('Failed to start session');
+            }
+        }
+
+        // Connect to mobile device WebSocket for attendance
+        function connectMobileWebSocket(deviceId) {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${protocol}//${window.location.host}/attendance/ws-mobile/${currentSession.id}/${deviceId}`;
+
+            websocket = new WebSocket(wsUrl);
+
+            websocket.onopen = () => {
+                console.log('Mobile WebSocket connected');
+                videoPlaceholder.innerHTML = `
+                    <div class="video-placeholder-icon">📱</div>
+                    <div style="color: var(--accent-green);">Connected to ${deviceId}</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                        Receiving stream...
+                    </div>
+                `;
+            };
+
+            websocket.onmessage = (event) => {
+                try {
+                    const data = JSON.parse(event.data);
+                    handleWebSocketMessage(data);
+                } catch (error) {
+                    console.error('WebSocket message error:', error);
+                }
+            };
+
+            websocket.onerror = (error) => {
+                console.error('Mobile WebSocket error:', error);
+            };
+
+            websocket.onclose = () => {
+                console.log('Mobile WebSocket closed');
+                // Auto-reconnect if session is still active
+                if (currentSession && currentSession.status === 'active') {
+                    console.log('Mobile WebSocket: Attempting to reconnect...');
+                    videoPlaceholder.innerHTML = `
+                        <div class="video-placeholder-icon">🔄</div>
+                        <div style="color: var(--accent-orange);">Reconnecting to ${deviceId}...</div>
+                    `;
+                    setTimeout(() => {
+                        if (currentSession) {
+                            connectMobileWebSocket(deviceId);
+                        }
+                    }, 2000);
+                }
+            };
+        }
+
+        // Stop attendance
+        async function stopAttendance() {
+            // First set session to null to stop frame capture loop
+            const sessionToEnd = currentSession;
+            currentSession = null;
+            isSendingFrame = false;
+            currentFaceBoxes = [];
+
+            // Cancel live video loop
+            if (liveVideoLoop) {
+                cancelAnimationFrame(liveVideoLoop);
+                liveVideoLoop = null;
+            }
+
+            if (sessionToEnd) {
+                try {
+                    await fetch(`/attendance/sessions/${sessionToEnd.id}/end`, {
+                        method: 'POST'
+                    });
+                } catch (error) {
+                    console.error('Error ending session:', error);
+                }
+            }
+
+            // Cleanup
+            if (websocket) {
+                websocket.close();
+                websocket = null;
+            }
+
+            if (frameInterval) {
+                clearInterval(frameInterval);
+                frameInterval = null;
+            }
+
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(track => track.stop());
+                mediaStream = null;
+            }
+
+            localVideo.classList.add('hidden');
+            processedFrame.classList.add('hidden');
+            document.getElementById('overlayCanvas').classList.add('hidden');
+            videoPlaceholder.classList.remove('hidden');
+            videoPlaceholder.innerHTML = `
+                <div class="video-placeholder-icon">📷</div>
+                <div>Select a camera and start attendance</div>
+            `;
+
+            recentDetections = [];
+            
+            startBtn.classList.remove('hidden');
+            stopBtn.classList.add('hidden');
+            document.getElementById('sessionStatus').textContent = 'Session ended';
+            document.getElementById('statusDot').classList.remove('live');
+            document.getElementById('statusText').textContent = 'Offline';
+
+            renderStudentList();
+            renderDetections();
+        }
+
+        // WebSocket connection
+        function connectWebSocket() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${protocol}//${window.location.host}/attendance/ws/${currentSession.id}`;
+
+            websocket = new WebSocket(wsUrl);
+
+            websocket.onopen = () => {
+                console.log('WebSocket connected');
+            };
+
+            websocket.onmessage = (event) => {
+                try {
+                    const data = JSON.parse(event.data);
+                    handleWebSocketMessage(data);
+                } catch (error) {
+                    console.error('WebSocket message error:', error);
+                }
+            };
+
+            websocket.onerror = (error) => {
+                console.error('WebSocket error:', error);
+            };
+
+            websocket.onclose = () => {
+                console.log('WebSocket closed');
+                // Auto-reconnect if session is still active
+                if (currentSession && currentSession.status === 'active') {
+                    console.log('Attempting to reconnect...');
+                    setTimeout(() => {
+                        if (currentSession) {
+                            connectWebSocket();
+                        }
+                    }, 2000);
+                }
+            };
+        }
+
+        // Current face boxes from server
+        let currentFaceBoxes = [];
+
+        // Handle WebSocket message
+        function handleWebSocketMessage(data) {
+            if (data.type === 'attendance_update') {
+                // Handle waiting/status messages for mobile
+                if (data.status === 'waiting' || data.status === 'device_not_streaming') {
+                    if (currentSession?.source_type === 'mobile') {
+                        videoPlaceholder.classList.remove('hidden');
+                        processedFrame.classList.add('hidden');
+                        videoPlaceholder.innerHTML = `
+                            <div class="video-placeholder-icon">📱</div>
+                            <div style="color: var(--accent-orange);">${data.message || 'Waiting for mobile stream...'}</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                                Make sure the mobile device is streaming on /mobile page
+                            </div>
+                        `;
+                    }
+                    // Still update session data
+                    if (data.session) {
+                        currentSession = { ...currentSession, ...data.session };
+                        updateSessionUI();
+                    }
+                    return;
+                }
+
+                // Store face detection results for overlay drawing
+                if (data.faces) {
+                    currentFaceBoxes = data.faces;
+                }
+
+                // For mobile source: show processed frame
+                if (data.frame && currentSession?.source_type === 'mobile') {
+                    processedFrame.src = `data:image/jpeg;base64,${data.frame}`;
+                    processedFrame.classList.remove('hidden');
+                    videoPlaceholder.classList.add('hidden');
+                }
+
+                // Update session data
+                if (data.session) {
+                    currentSession = { ...currentSession, ...data.session };
+                    updateSessionUI();
+                }
+
+                // Handle new detections - only update UI for NEW detections
+                let hasNewDetection = false;
+                if (data.detected && data.detected.length > 0) {
+                    data.detected.forEach(detection => {
+                        if (detection.newly_detected) {
+                            hasNewDetection = true;
+                            
+                            // Check if already in recent detections to avoid duplicates
+                            const alreadyExists = recentDetections.some(d => d.student_id === detection.student_id);
+                            if (!alreadyExists) {
+                                // Add to recent detections
+                                recentDetections.unshift({
+                                    ...detection,
+                                    time: new Date().toLocaleTimeString()
+                                });
+                                
+                                // Keep only last 10
+                                if (recentDetections.length > 10) {
+                                    recentDetections.pop();
+                                }
+
+                                // Highlight student card
+                                highlightStudent(detection.student_id);
+                            }
+                        }
+                    });
+                    
+                    // Only re-render if there was a new detection
+                    if (hasNewDetection) {
+                        renderDetections();
+                        renderStudentList();
+                    }
+                }
+            }
+        }
+
+        // Highlight student card
+        function highlightStudent(studentId) {
+            const card = document.querySelector(`.student-card[data-id="${studentId}"]`);
+            if (card) {
+                card.classList.add('highlighted');
+                setTimeout(() => {
+                    card.classList.remove('highlighted');
+                }, 5000);
+            }
+        }
+
+        // Update session UI
+        function updateSessionUI() {
+            if (!currentSession) return;
+
+            const present = currentSession.present_count || 0;
+            const total = currentSession.total_students || 0;
+            const absent = total - present;
+            const percent = total > 0 ? Math.round((present / total) * 100) : 0;
+
+            document.getElementById('presentCount').textContent = present;
+            document.getElementById('absentCount').textContent = absent;
+            document.getElementById('progressFill').style.width = `${percent}%`;
+            document.getElementById('progressPercent').textContent = `${percent}%`;
+        }
+
+        // Render detections
+        function renderDetections() {
+            if (recentDetections.length === 0) {
+                detectionList.innerHTML = `
+                    <div class="no-detections">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">👀</div>
+                        <div>Waiting for detections...</div>
+                    </div>
+                `;
+                return;
+            }
+
+            detectionList.innerHTML = recentDetections.map(d => `
+                <div class="detected-student">
+                    <div class="detected-avatar">✓</div>
+                    <div class="detected-info">
+                        <h4>${d.name}</h4>
+                        <div class="detected-time">Detected at ${d.time}</div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: ${(d.confidence * 100).toFixed(0)}%"></div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Frame sending state
+        let isSendingFrame = false;
+        let liveVideoLoop = null;
+
+        // Start live video display with overlay
+        function startLiveVideo() {
+            const overlayCanvas = document.getElementById('overlayCanvas');
+            const overlayCtx = overlayCanvas.getContext('2d');
+            
+            function renderLoop() {
+                if (!currentSession || currentSession.source_type !== 'local') {
+                    return;
+                }
+
+                if (localVideo && localVideo.readyState >= 2) {
+                    // Match canvas size to video
+                    const videoWidth = localVideo.videoWidth || 640;
+                    const videoHeight = localVideo.videoHeight || 480;
+                    overlayCanvas.width = videoWidth;
+                    overlayCanvas.height = videoHeight;
+                    
+                    // Clear previous overlay
+                    overlayCtx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
+                    
+                    // Draw face boxes from server
+                    if (currentFaceBoxes && currentFaceBoxes.length > 0) {
+                        // Get capture dimensions and offsets
+                        const captureW = window.captureWidth || 480;
+                        const captureH = window.captureHeight || 480;
+                        const drawWidth = window.captureDrawWidth || captureW;
+                        const drawHeight = window.captureDrawHeight || captureH;
+                        const offsetX = window.captureOffsetX || 0;
+                        const offsetY = window.captureOffsetY || 0;
+                        
+                        // Calculate scale factors from drawn area to video size
+                        const scaleX = videoWidth / drawWidth;
+                        const scaleY = videoHeight / drawHeight;
+                        
+                        currentFaceBoxes.forEach(face => {
+                            // Backend coordinates are relative to capture canvas (480x480)
+                            // First, adjust for offset (if video was letterboxed/pillarboxed)
+                            let [x1_raw, y1_raw, x2_raw, y2_raw] = face.bbox;
+                            
+                            // Subtract offset to get coordinates relative to drawn area
+                            x1_raw = x1_raw - offsetX;
+                            y1_raw = y1_raw - offsetY;
+                            x2_raw = x2_raw - offsetX;
+                            y2_raw = y2_raw - offsetY;
+                            
+                            // Skip if face is outside the drawn area (in black bars)
+                            if (x2_raw < 0 || x1_raw > drawWidth || y2_raw < 0 || y1_raw > drawHeight) {
+                                return; // Skip this face
+                            }
+                            
+                            // Clamp to drawn area bounds
+                            x1_raw = Math.max(0, Math.min(drawWidth, x1_raw));
+                            y1_raw = Math.max(0, Math.min(drawHeight, y1_raw));
+                            x2_raw = Math.max(0, Math.min(drawWidth, x2_raw));
+                            y2_raw = Math.max(0, Math.min(drawHeight, y2_raw));
+                            
+                            // Ensure valid box dimensions
+                            if (x2_raw <= x1_raw || y2_raw <= y1_raw) {
+                                return; // Skip invalid boxes
+                            }
+                            
+                            // Scale from drawn area size to video size
+                            const x1 = x1_raw * scaleX;
+                            const y1 = y1_raw * scaleY;
+                            const x2 = x2_raw * scaleX;
+                            const y2 = y2_raw * scaleY;
+                            
+                            const isMatched = face.matched;
+                            
+                            // Draw box
+                            overlayCtx.strokeStyle = isMatched ? '#10b981' : '#ef4444';
+                            overlayCtx.lineWidth = 3;
+                            overlayCtx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+                            
+                            // Draw label background
+                            const label = face.name || 'Unknown';
+                            overlayCtx.font = 'bold 16px Inter, sans-serif';
+                            const textWidth = overlayCtx.measureText(label).width;
+                            overlayCtx.fillStyle = isMatched ? '#10b981' : '#ef4444';
+                            overlayCtx.fillRect(x1, y1 - 25, textWidth + 10, 25);
+                            
+                            // Draw label text
+                            overlayCtx.fillStyle = '#ffffff';
+                            overlayCtx.fillText(label, x1 + 5, y1 - 7);
+                        });
+                    }
+                }
+                
+                liveVideoLoop = requestAnimationFrame(renderLoop);
+            }
+            
+            renderLoop();
+        }
+
+        // Start frame capture - sends frames to server for processing (OPTIMIZED)
+        function startFrameCapture() {
+            const canvas = captureCanvas;
+            const ctx = canvas.getContext('2d');
+            canvas.width = 480;  // Reduced for faster processing
+            canvas.height = 480;
+            
+            // Store capture dimensions for coordinate scaling
+            window.captureWidth = canvas.width;
+            window.captureHeight = canvas.height;
+
+            // Clear any existing interval
+            if (frameInterval) {
+                clearInterval(frameInterval);
+            }
+
+            // Start live video overlay rendering
+            startLiveVideo();
+
+            // Use requestAnimationFrame for smoother capture
+            let lastFrameTime = 0;
+            const targetFPS = 3; // 3 FPS for processing (face detection is slow)
+            const frameDelay = 1000 / targetFPS;
+
+            function captureFrame(timestamp) {
+                if (!currentSession) {
+                    return; // Stop if no session
+                }
+
+                // Throttle frame rate
+                if (timestamp - lastFrameTime < frameDelay) {
+                    requestAnimationFrame(captureFrame);
+                    return;
+                }
+
+                // Don't send if previous frame is still being sent
+                if (isSendingFrame) {
+                    requestAnimationFrame(captureFrame);
+                    return;
+                }
+
+                // Check WebSocket is ready
+                if (!websocket || websocket.readyState !== WebSocket.OPEN) {
+                    requestAnimationFrame(captureFrame);
+                    return;
+                }
+
+                // Check video is ready
+                if (!localVideo || localVideo.readyState < 2) {
+                    requestAnimationFrame(captureFrame);
+                    return;
+                }
+
+                lastFrameTime = timestamp;
+                isSendingFrame = true;
+
+                try {
+                    // Capture frame - maintain aspect ratio
+                    const videoWidth = localVideo.videoWidth;
+                    const videoHeight = localVideo.videoHeight;
+                    
+                    if (videoWidth && videoHeight) {
+                        // Calculate aspect ratio
+                        const videoAspect = videoWidth / videoHeight;
+                        const canvasAspect = canvas.width / canvas.height;
+                        
+                        let drawWidth, drawHeight, offsetX, offsetY;
+                        
+                        if (videoAspect > canvasAspect) {
+                            // Video is wider - fit to width
+                            drawWidth = canvas.width;
+                            drawHeight = canvas.width / videoAspect;
+                            offsetX = 0;
+                            offsetY = (canvas.height - drawHeight) / 2;
+                        } else {
+                            // Video is taller - fit to height
+                            drawHeight = canvas.height;
+                            drawWidth = canvas.height * videoAspect;
+                            offsetX = (canvas.width - drawWidth) / 2;
+                            offsetY = 0;
+                        }
+                        
+                        // Clear canvas
+                        ctx.fillStyle = '#000000';
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                        
+                        // Draw video maintaining aspect ratio
+                        ctx.drawImage(localVideo, offsetX, offsetY, drawWidth, drawHeight);
+                        
+                        // Store actual draw dimensions for coordinate scaling
+                        window.captureDrawWidth = drawWidth;
+                        window.captureDrawHeight = drawHeight;
+                        window.captureOffsetX = offsetX;
+                        window.captureOffsetY = offsetY;
+                    } else {
+                        // Fallback if video dimensions not available
+                        ctx.drawImage(localVideo, 0, 0, canvas.width, canvas.height);
+                        window.captureDrawWidth = canvas.width;
+                        window.captureDrawHeight = canvas.height;
+                        window.captureOffsetX = 0;
+                        window.captureOffsetY = 0;
+                    }
+                    
+                    canvas.toBlob((blob) => {
+                        if (blob && websocket?.readyState === WebSocket.OPEN) {
+                            const reader = new FileReader();
+                            reader.onload = () => {
+                                try {
+                                    const base64 = reader.result.split(',')[1];
+                                    websocket.send(JSON.stringify({ frame: base64 }));
+                                } catch (e) {
+                                    console.error('Error sending frame:', e);
+                                }
+                                isSendingFrame = false;
+                            };
+                            reader.onerror = () => {
+                                console.error('Error reading blob');
+                                isSendingFrame = false;
+                            };
+                            reader.readAsDataURL(blob);
+                        } else {
+                            isSendingFrame = false;
+                        }
+                    }, 'image/jpeg', 0.6);
+                } catch (error) {
+                    console.error('Frame capture error:', error);
+                    isSendingFrame = false;
+                }
+
+                // Continue loop
+                requestAnimationFrame(captureFrame);
+            }
+
+            // Start the capture loop
+            requestAnimationFrame(captureFrame);
+        }
+    </script>
+</body>
+</html>
+
+
